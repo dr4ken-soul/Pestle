@@ -56,7 +56,7 @@
 | 7 | Mockup tool React 3D Mockups, no alternative | D |
 | Landing | Nav: Soap Bubble glass bar (desktop) with Systaliko animated menu (mobile) | U |
 | Landing | Nav style frosted glass turning paper after the hero; hero type Refracted Text single pass; hero background Topographic Flow contours over paper grain | D |
-| Landing | Hero: scene-setting, real example docket crossing the headline, Fan Gallery of sample labels | U |
+| Landing | Hero: scene-setting, real example docket beside the headline and never over it (changed at the user's request on 2026-12-24), Fan Gallery of sample labels | U |
 | Landing | Why it matters: giant stencil figure | U |
 | Landing | Why on ink; How it works scroll-led pinned docket on paper grain; What Pestle checks capability map on paper-2; Closing Chromatic Button on stencil block over ink | D |
 | Landing | Footer big stencil wordmark on ink; check screens paper-2 grain; `/sources` ledger tables; shared slip as check screens, plain paper in print | D |
@@ -261,7 +261,7 @@ Pestle
 - **Headline (lead):** `Know what you spray before you pay` set in the Hero headline recipe, `max-w-[10ch]`, as an `<h1>`. ReactDrops **Refracted Text** draws one light pass across it on first view (once per session, `sessionStorage`), then holds still; the real text stays in the DOM and selectable. Reduced motion: no pass. **[D]**
 - **Support line:** `Photograph a pesticide label. Pestle checks every active ingredient against Nigeria's bans and the world's hazard lists, and shows you where each answer comes from.` Body recipe, `mt-6 max-w-[46ch] text-[19px]`.
 - **Actions:** `mt-8 flex flex-wrap gap-3`: primary `Check a label` → `/check`; secondary `Try a sample label` → scrolls to the fan and focuses its first card.
-- **Right column:** the real **example docket** (section 6.2.3 at 0.86 scale, `rotate-[2deg]`) positioned `lg:-ml-24` so its left third crosses the end of the headline (`relative z-10`). Behind it, ReactDrops **Fan Gallery** with the sample label cards (section 6.4) fanned `-translate-x-10 translate-y-8`; the hovered or focused card rises. Activating a card navigates to `/check?sample=<id>`. Caption under the docket: `Example result from a real paraquat bottle. Photo: Lordcolus, CC BY 2.0.` Small recipe, linked to the Commons file page.
+- **Right column:** the real **example docket** (section 6.2.3 at 0.86 scale, `rotate-[2deg]`) in its own column (`relative z-10`), 40 px from the headline column and 5% narrower below 1280 px so the stamp stays on screen. **It never covers the headline, the support line or the actions, at rest or while scrolling [U].** Behind it, ReactDrops **Fan Gallery** with the sample label cards (section 6.4) fanned `-translate-x-10 translate-y-8`; the hovered or focused card rises. Activating a card navigates to `/check?sample=<id>`. Caption under the docket: `Example result from a real paraquat bottle. Photo: Lordcolus, CC BY 2.0.` Small recipe, linked to the Commons file page.
 - **Mobile:** single column; headline, support line, actions, then the docket at full width with no rotation, then the fan as a horizontal row of three cards (`flex gap-3 overflow-x-auto snap-x`), each a button.
 - **Entrance [U]:** the docket slides in from `translateX(24px), opacity 0` to rest over 320 ms `--ease-out-soft`, once per session. The headline does not move.
 - **Scroll (≥ 1024 px) [D]:** as the hero leaves, the docket lifts by 72 px and leans 4° the other way while the fan drops by 56 px, so the two part like papers on a desk. Both follow the scroll in each direction. The headline, support line and actions do not move. On phones the row of sample cards rises as it arrives.
@@ -499,6 +499,7 @@ WCAG 2.2 AA plus 7:1 for verdict text. Semantic landmarks and one `h1` per route
 - [ ] The figure `20` renders final with no count-up.
 - [ ] The tilted stamp crosses the docket edge at ≥ 381 px and sits inside it at ≤ 380 px without clipping.
 - [ ] The landing page loads no 3D code until How it works is near, and none when WebGL2 is missing, reduced motion or data saver is on, or the phone is slow.
+- [ ] On every computer width from 1024 px the example docket and the fan cover no hero text or button, at rest and while scrolling, and the stamp stays on screen.
 - [ ] Every landing section has its scroll motion from 7.3, and nothing is still hidden once the footer is reached.
 - [ ] The phone turns one way on the way down and back on the way up, on computers and phones.
 - [ ] The phone can be turned by mouse, finger, buttons and keyboard, a vertical swipe on it still scrolls the page, and it eases home when the page scrolls on.

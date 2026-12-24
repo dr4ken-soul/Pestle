@@ -95,7 +95,7 @@ export function Hero({ slip, photoUrl }: { slip: SlipData; photoUrl: string }) {
           </div>
         </div>
         <div className={`relative ${isEntering ? "docket-in" : ""}`}>
-          <motion.div style={canMove ? { y: docketY, rotate: docketTurn } : undefined} className="relative z-10 lg:-mb-24 lg:-ml-24 lg:w-[116.28%] lg:origin-top-left lg:rotate-[2deg] lg:scale-[0.86]">
+          <motion.div style={canMove ? { y: docketY, rotate: docketTurn } : undefined} className="relative z-10 lg:-mb-24 lg:w-[110%] xl:w-[116.28%] lg:origin-top-left lg:rotate-[2deg] lg:scale-[0.86]">
             <Docket slip={slip} photoUrl={photoUrl} isPlain isAnimated={false} isTagHidden />
           </motion.div>
           <motion.div ref={fanRef} style={canMove ? { y: fanY } : undefined} className="relative z-0 -mt-40 hidden -translate-x-10 translate-y-8 lg:block">
