@@ -1,6 +1,6 @@
 """Build data/who-2019.json from the official WHO 2019 classification PDF.
 
-Usage: python3 -I scripts/parse_who.py <who.pdf> <output.json> <retrieved_on>
+Usage, from the project folder: python3 -I scripts/parse_who.py <retrieved_on> < who.pdf
 
 Needs poppler's pdftotext. Tables 1 to 5 give the class, CAS number and printed page.
 Every row is checked against the book's own index, and any disagreement stops the run.
@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 
+OUTPUT = "data/who-2019.json"
 LIST_URL = "https://iris.who.int/handle/10665/332193"
 SOURCE_URL = "https://iris.who.int/server/api/core/bitstreams/36c193cd-2362-46d1-be00-fef570d80037/content"
 EDITION = "The WHO Recommended Classification of Pesticides by Hazard, 2019"
@@ -27,8 +28,8 @@ CAS = r"\d{2,7}-\d{2}-\d"
 
 def clean(name):
     """Drop the ISO or common-name tag and footnote marks from a table name."""
-    name = re.sub(r"\s*\[[^\]]*\]?", "", name)
-    return re.sub(r"\s+", " ", name).strip(" *,")
+    name = re.sub(r"\[[^\[\]]*\]?", " ", name)
+    return re.sub(r"\s+", " ", name).replace(" ,", ",").strip(" *,")
 
 
 def table_rows(pages):
@@ -86,8 +87,9 @@ def index_entries(pages):
 
 def main():
     """Parse, cross-check and write the list."""
-    pdf, output, retrieved_on = sys.argv[1:4]
-    text = subprocess.run(["pdftotext", "-layout", pdf, "-"], check=True, capture_output=True, text=True).stdout
+    retrieved_on = sys.argv[1]
+    command = ["pdftotext", "-layout", "-", "-"]
+    text = subprocess.run(command, check=True, stdin=sys.stdin.buffer, capture_output=True, text=True).stdout
     pages = text.split("\f")
     rows = list(table_rows(pages))
     index, printed = index_entries(pages)
@@ -112,7 +114,7 @@ def main():
     rows += obsolete
     for row in rows:
         row.update(source_url=SOURCE_URL, edition=EDITION, retrieved_on=retrieved_on)
-    with open(output, "w", encoding="utf-8") as handle:
+    with open(OUTPUT, "w", encoding="utf-8") as handle:
         handle.write('{"list_url":' + json.dumps(LIST_URL) + ',"rows":[\n')
         handle.write(",\n".join(json.dumps(row, ensure_ascii=False) for row in rows))
         handle.write("\n]}\n")

@@ -1,14 +1,14 @@
 /**
  * Draws the favicons: a typeset "P" in Big Shoulders Stencil, paper on ink.
- * Usage: node scripts/render_icons.mjs <big-shoulders-stencil.woff2>
+ * Usage, from the project folder: node scripts/render_icons.mjs < big-shoulders-stencil.woff2
  */
-import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { buffer } from "node:stream/consumers";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const ICONS = [["app/icon1.png", 32], ["app/icon2.png", 512], ["app/apple-icon.png", 180]];
-const font = (await readFile(process.argv[2])).toString("base64");
+const font = (await buffer(process.stdin)).toString("base64");
 const browser = await chromium.launch();
 for (const [path, size] of ICONS) {
   const page = await browser.newPage({ viewport: { width: size, height: size } });

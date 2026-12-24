@@ -36,6 +36,7 @@ function findRow<Row>(index: Map<string, Row>, keys: string[]): Row | undefined 
  * @returns Its status on each list, or an unmatched result.
  */
 export function checkIngredient(ingredient: Ingredient, lists: Lists): IngredientVerdict {
+  /** Looks for a name on any list. @param key The lookup key. @returns Whether one of them has it. */
   const isKnown = (key: string) => lists.nafdac.has(key) || lists.pan.has(key) || lists.who.has(key);
   let keys = lookupKeys(ingredient.name, lists.aliases);
   let hit = keys.find(isKnown);

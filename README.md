@@ -62,11 +62,13 @@ npm run dev
 Without them the app runs, but reading a label ends in "Can't reach the checker right now."
 
 ```bash
-npm test             # rules, matching, slip links, reply parsing and the read route
+npm test             # rules, matching, slip links, dates, reply parsing, the read route and the phone's turn
 npm run typecheck
 npm run build
 npm run model-test   # calls Adaption with both candidate models, and needs the key
 ```
+
+The landing page moves with the scroll, and its 3D phone can be turned by dragging it or with the two buttons under it. With reduced motion, data saver, a slow phone or no WebGL2, still images of the same phone take its place.
 
 `mockups/capture.mjs` and `mockups/render.mjs` make the phone images with Playwright and React 3D Mockups. The captures replay the reading step with the text printed on the sample label. The verdict in them comes from the app's own rules.
 

@@ -7,6 +7,9 @@
 > Statement types: **[U]** user-provided or user-approved · **[D]** delegated to Claude and
 > confirmed by the user · **[R]** research-backed (source and date given). No proposed or
 > assumed values remain.
+>
+> **Revised on 2026-12-24 at the user's request:** scroll motion from the hero to the footer, and a 3D phone
+> that turns with the scroll and by hand. The new values are in 6.1 and 7.3 and replace the earlier still rules.
 
 ## 1. Metadata
 
@@ -22,8 +25,9 @@
 |---|---|---|
 | 0 | Fingerprint: inspection slip, verdict word as focal point, label photo as the only image | U |
 | 0 | Direction: B Slip with A's evidence pane (matched text highlighted, no positional boxes) | U |
-| 0 | Dials: DESIGN_VARIANCE 8 (off-axis slip, bold stamp), MOTION_INTENSITY 5, VISUAL_DENSITY 8 (airy verdict, dense evidence) | U |
+| 0 | Dials: DESIGN_VARIANCE 8 (off-axis slip, bold stamp), MOTION_INTENSITY 7 (raised from 5 with the scroll motion), VISUAL_DENSITY 8 (airy verdict, dense evidence) | U |
 | 0 | Motion set: slip assembles on real events, row to photo highlight travel, date slides against ban date, stamp beat | U |
+| 0 (revised) | Landing motion set: every section has one motion idea tied to the scroll (6.1, 7.3) | U |
 | 1 | Audience: smallholder farmers and agro-dealers in Nigeria, at the point of sale or before spraying, outdoors on low-end Android with paid data | U |
 | 1 | Task: check one product. Most important action: Check a label | U |
 | 1 | Success: the verdict and its source before buying; no invented figures | U |
@@ -58,6 +62,8 @@
 | Landing | Footer big stencil wordmark on ink; check screens paper-2 grain; `/sources` ledger tables; shared slip as check screens, plain paper in print | D |
 | Landing | App top bar frosted glass | U |
 | Landing | 3D phone inside How it works; also gallery images from a separate `mockups/` folder | U + D |
+| Landing (revised) | The 3D phone turns sideways as the page scrolls down, turns back as it scrolls up, and can be turned by hand, on computers and on phones | U |
+| Landing (revised) | Which movement each section gets, its values and its still path | D |
 | 8 | Next.js 16.5.3, React 19.3.1, TypeScript 7.1.2, npm, Tailwind 4.3.5, motion 15.0.3, listed dependencies, Adaption REST, model test, Vercel Hobby, Prelint, Vixentio, Playwright CLI, ReactDrops components, Systaliko animated-menu, shadcn CLI, react-3d-mockups | U |
 
 Nothing is deferred and no fact is left open. Every sourced fact is listed in section 12.
@@ -88,7 +94,8 @@ Information rhythm:   airy verdict zone; dense evidence ledger beneath
 Image role:           the user's own label photo is the only photograph
 Type character:       stencil stamp, hyperlegible body, mono for every code and number
 Interaction signature: tap an ingredient row and the text it was read from lights up in the photo
-Motion character:     docket assembles from real events; one stamp beat; date slides on the rail
+Motion character:     docket assembles from real events; one stamp beat; date slides on the rail;
+                      the landing is painted, drawn and stamped as it is scrolled
 Constraints:          no stored photos, no invented figures, outdoor glare, paid data
 ```
 
@@ -110,14 +117,14 @@ Constraints:          no stored photos, no invented figures, outdoor glare, paid
 | `/check` | public | yes; `?step=reading|confirm|slip` | steps are history entries | photo in memory; confirm edits in `sessionStorage` |
 | `/check?sample=<id>` | sample card | yes | normal | as above |
 | `/slip/[code]` | shared link | yes | normal | everything is in the code |
-| `/sources` | public | yes; anchors per list | normal | anchor |
+| `/sources` | public | yes; `#nafdac`, `#pan` and `#who`, one anchor per list | normal | anchor |
 
 ## 3. Creative direction
 
 - **Concept:** an inspection docket for what you spray. **[U]**
 - **Signature:** the tilted verdict stamp breaking the docket's right edge. **[D]**
 - **Distinctiveness check, monochrome and imagery hidden:** the result reads as a stamped docket with a date rail and a ruled ledger. There is no card grid, no left-copy right-art hero, no testimonial band and no pricing table.
-- **Page rhythm (landing):** loud hero (contours, light pass, fanned labels, glass bar) → still ink band (Why) → product on a phone (How) → calm paper-2 map (Checks) → ink finale with one spectral button (Closing and Footer).
+- **Page rhythm (landing):** loud hero (contours, light pass, fanned labels, glass bar) → quiet ink band whose one figure is uncovered (Why) → product on a phone that turns with the scroll (How) → paper-2 map that draws itself (Checks) → ink finale with one spectral button (Closing and Footer).
 - **Avoid:** farm stock photos, skull icons, hazard tape, gradients outside the Chromatic Button, any count-up of the sourced figure, emoji.
 
 ## 4. Design system
@@ -197,7 +204,7 @@ A single fixed SVG noise layer: `pointer-events-none fixed inset-0 z-0 opacity-[
 
 ### 4.5 Icons **[D]**
 
-Hand-authored inline SVG only. Stroke 1.75 px, `stroke-linecap="square"`, `stroke-linejoin="miter"`, `currentColor`, 24 × 24 view box drawn at 20 or 24 px. Set: `camera`, `back`, `close`, `share`, `plus`, `minus`, `alert`, `check`, plus three verdict glyphs (`banned`: a circle with a diagonal bar; `hazard`: a triangle with a bar; `clear`: a square with a tick). Icon-only controls carry `aria-label`; decorative icons carry `aria-hidden="true"`. No icon package, no emoji, no typed symbols.
+Hand-authored inline SVG only. Stroke 1.75 px, `stroke-linecap="square"`, `stroke-linejoin="miter"`, `currentColor`, 24 × 24 view box drawn at 20 or 24 px. Set: `camera`, `back`, `close`, `share`, `plus`, `minus`, `alert`, `check`, `turn-left`, `turn-right`, plus three verdict glyphs (`banned`: a circle with a diagonal bar; `hazard`: a triangle with a bar; `clear`: a square with a tick). Icon-only controls carry `aria-label`; decorative icons carry `aria-hidden="true"`. No icon package, no emoji, no typed symbols.
 
 ### 4.6 Brand **[U]**
 
@@ -206,7 +213,7 @@ Hand-authored inline SVG only. Stroke 1.75 px, `stroke-linecap="square"`, `strok
 
 ### 4.7 Layer order **[U]**
 
-`z-0` grain and contour canvas · `z-10` content and docket · `z-20` verdict stamp overlapping the docket edge · `z-30` sticky top bar and glass nav · `z-40` sheet backdrop · `z-50` sheets and the mobile animated menu · `z-60` "Link copied" status · `z-70` offline strip. One sheet at a time; opening a second replaces the first.
+`z-0` grain and contour canvas · `z-10` content, docket and the pinned phone stage on phones · `z-20` verdict stamp overlapping the docket edge · `z-30` sticky top bar and glass nav · `z-40` sheet backdrop · `z-50` sheets and the mobile animated menu · `z-60` "Link copied" status · `z-70` offline strip. One sheet at a time; opening a second replaces the first.
 
 ## 5. Screens
 
@@ -223,7 +230,7 @@ Pestle
 | Landing nav | orient, reach the app | Check a label | Soap Bubble glass bar + Systaliko animated menu |
 | Hero | promise and proof | Check a label | Scene-setting (1) + ReactDrops Fan Gallery |
 | Why it matters | why it is urgent | none | Metrics as evidence (10), one sourced figure |
-| How it works | show the product working | none | Scroll-led narrative (14) inside a 3D phone |
+| How it works | show the product working | none, the phone can be turned | Scroll-led narrative (14) inside a 3D phone |
 | What Pestle checks | what is compared | See sources | Capability map (9) |
 | Closing | final step | Check a label | Closing action (16) + Chromatic Button |
 | Footer | credits, limits, links | none | Big stencil wordmark footer |
@@ -242,13 +249,13 @@ Pestle
 #### 6.1.1 Nav **[U]**
 
 - **Desktop (≥ 1024 px):** ReactDrops Soap Bubble system rendering one glass surface that holds the wordmark (link to `/`), the links `How it works` (`#how`), `What it checks` (`#checks`), `Sources` (`/sources`) and the primary button `Check a label` (`/check`). Container `fixed inset-x-0 top-4 z-30 mx-auto flex h-14 w-[min(1120px,calc(100%-2.5rem))] items-center justify-between px-5`. Over the hero the glass is frosted; after the hero leaves the viewport (IntersectionObserver on `#hero`, threshold 0) the bar switches to `bg-paper/95 border border-rule` with the glass effect paused. **[D]**
-- **Mobile (< 1024 px):** the same glass bar holds the wordmark, the `Check a label` button (`h-10 px-4`) and a menu button (`aria-label="Open menu"`, `aria-expanded`). The menu is the Systaliko `animated-menu`, restyled to tokens: a full-width panel under the bar, `bg-ink text-paper`, links in `font-stamp text-[40px] uppercase leading-[1.1]`, each a 44 px minimum target. It is a disclosure of ordinary links (not a command menu). Escape, the close button, a link activation or an outside tap close it; focus returns to the menu button.
+- **Mobile (< 1024 px):** the same glass bar holds the wordmark, the `Check a label` button (`h-10 px-4`, with its touch area extended to 44 px by a `before` layer) and a menu button (`aria-label="Open menu"`, `aria-expanded`). The menu is the Systaliko `animated-menu`, restyled to tokens: a full-width panel under the bar, `bg-ink text-paper`, links in `font-stamp text-[40px] uppercase leading-[1.1]`, each a 44 px minimum target. It is a disclosure of ordinary links (not a command menu). Escape, the close button, a link activation or an outside tap close it; focus returns to the menu button.
 - **Sticky:** yes, at all widths. **[U]**
 - **Soap Bubble configuration:** keep the installed component's defaults except tint (`paper`) and text colour (`ink`); preserve every configured `false` and `0`. Its CSS fallback is the same bar in `bg-paper/80 backdrop-blur-md border border-rule`. Reduced motion: the pointer response is off; the bar is static glass.
 
 #### 6.1.2 Hero `#hero` **[U]**
 
-- **Wrapper:** `relative isolate overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28 min-h-[92dvh]`.
+- **Wrapper:** `relative isolate overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28 min-h-[92dvh]`, with no minimum height at `max-height: 640px`.
 - **Background (hybrid) [D]:** ReactDrops Topographic Flow canvas, `absolute inset-0 -z-10`, lines in `ink` at 10% opacity on `paper`, seeded once per load; plus the grain layer. Paused when off screen or the tab is hidden; under reduced motion or `navigator.hardwareConcurrency <= 4` it draws one static frame.
 - **Layout:** `grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] items-center gap-10`.
 - **Headline (lead):** `Know what you spray before you pay` set in the Hero headline recipe, `max-w-[10ch]`, as an `<h1>`. ReactDrops **Refracted Text** draws one light pass across it on first view (once per session, `sessionStorage`), then holds still; the real text stays in the DOM and selectable. Reduced motion: no pass. **[D]**
@@ -257,27 +264,33 @@ Pestle
 - **Right column:** the real **example docket** (section 6.2.3 at 0.86 scale, `rotate-[2deg]`) positioned `lg:-ml-24` so its left third crosses the end of the headline (`relative z-10`). Behind it, ReactDrops **Fan Gallery** with the sample label cards (section 6.4) fanned `-translate-x-10 translate-y-8`; the hovered or focused card rises. Activating a card navigates to `/check?sample=<id>`. Caption under the docket: `Example result from a real paraquat bottle. Photo: Lordcolus, CC BY 2.0.` Small recipe, linked to the Commons file page.
 - **Mobile:** single column; headline, support line, actions, then the docket at full width with no rotation, then the fan as a horizontal row of three cards (`flex gap-3 overflow-x-auto snap-x`), each a button.
 - **Entrance [U]:** the docket slides in from `translateX(24px), opacity 0` to rest over 320 ms `--ease-out-soft`, once per session. The headline does not move.
+- **Scroll (≥ 1024 px) [D]:** as the hero leaves, the docket lifts by 72 px and leans 4° the other way while the fan drops by 56 px, so the two part like papers on a desk. Both follow the scroll in each direction. The headline, support line and actions do not move. On phones the row of sample cards rises as it arrives.
 
 #### 6.1.3 Why it matters `#why` **[U]**
 
 - **Wrapper:** `bg-ink text-paper py-24 lg:py-32`.
 - **Layout:** `grid lg:grid-cols-[auto_minmax(0,1fr)] items-end gap-8`.
-- **Figure:** `20` in the Giant figure recipe, `text-paper`. It renders final on first paint. No count-up. **[U]**
+- **Figure:** `20` in the Giant figure recipe, `text-paper`. The number is always the final one. No count-up. **[U]**
 - **Sentence:** `banned paraquat products were found on sale across 19 shops in Nigeria in May and June 2026, after the ban took effect.` `font-body text-[22px] lg:text-[28px] leading-[1.35] text-paper max-w-[30ch]`.
 - **Source:** `Source: Paraquat Watch Nigeria Project, 2026 report.` Small recipe in `text-paper/70`, linked to ageconsearch.umn.edu/record/404814, followed by `Figures as reported by iGrow News.` linked to igrownews.com/paraquat-watch-nigeria-latest-news/.
-- **Motion:** none. This band is still.
+- **Motion [D]:** once, on arrival: the figure is uncovered whole from its foot upwards (`lift`), then the sentence and the source rise (`rise`, 120 ms and 200 ms later). The number itself never changes.
 
 #### 6.1.4 How it works `#how` **[U]**
 
-- **Wrapper:** `relative bg-paper` + grain, scroll track `h-[300vh]` on ≥ 1024 px; a sticky stage `sticky top-0 h-dvh grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-12`.
+- **Wrapper:** `relative bg-paper` + grain, scroll track `h-[300vh]` on ≥ 1024 px; a sticky stage `sticky top-0 grid h-dvh grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] grid-rows-[1fr_auto_auto_1fr] gap-x-12`, with the heading and the steps in the middle rows of the left column and the phone across all rows of the right.
 - **Heading:** `Three steps, one verdict` (H2 recipe).
 - **Left column, three steps** as an ordered list, the active step in `text-ink`, the others `text-ink-muted`:
   1. `Photograph the label` · `Take a clear photo of the panel that lists the active ingredients.`
   2. `Confirm what Pestle read` · `Pestle reads the ingredients. You fix anything it got wrong.`
   3. `Read the slip` · `Each ingredient is checked against the lists, with its source beside it.`
-- **Right column [D]:** **react-3d-mockups** device (a phone model from the library's set, angled about 18° on Y and −6° on X) whose live screen is the docket component in its three states. Scroll progress (0 to 1 across the track) maps to the step: 0 to 0.33 photo state, 0.33 to 0.66 confirm state, 0.66 to 1 slip state, with the stamp beat firing once when progress crosses 0.70. The 3D bundle loads with `next/dynamic` only when the section is within one viewport (IntersectionObserver `rootMargin: "100% 0px"`), and only when WebGL2 is available and reduced motion is off.
+- **Right column [D]:** **react-3d-mockups** `Galaxy` device on its own `MockupCanvas` (camera at `[0, 0.3, 7.15]`, 40° field of view, tilted −6° on X) in a stage `h-[min(86dvh,820px)]`, whose live screen is the docket component in its three states. Scroll progress (0 to 1 across the track) maps to the step: 0 to 0.33 photo state, 0.33 to 0.66 confirm state, 0.66 to 1 slip state, with the stamp beat firing once when progress crosses 0.70. The 3D bundle loads with `next/dynamic` only when the section is within one viewport (IntersectionObserver `rootMargin: "100% 0px"`), and only when WebGL2 is available, reduced motion and data saver are off, and the device is not a slow phone (a touch device with 4 or fewer cores, or less than 4 GB of memory).
+- **Turning with the scroll [U]:** the phone turns sideways on Y through the section's whole trip up the screen: 72° as it enters, 34° when the stage pins, 0° (facing the reader) half way, −34° when it lets go and −72° as it leaves. Scrolling back up plays the same turn in reverse. The turn follows the scroll through a spring (stiffness 140, damping 26), so it has weight and never jumps.
+- **Turning by hand [U]:** the visitor can drag the phone round, without limit, to see its sides and its back, at 0.5° for each pixel. A mouse also tilts it by up to 24° each way. A finger only turns it sideways, because up and down stays with the page (`touch-action: pan-y`). It carries on a little when let go (spring, stiffness 120, damping 22) and stays where the hand left it. Once the page has scrolled by another 3% of the section's trip it eases home the short way round, so the next step is always readable.
+- **Turn controls:** under the phone, a row `flex h-14 items-center justify-center gap-2`: an icon button `Turn the phone left`, the hint `Drag the phone to turn it` (Small recipe) and an icon button `Turn the phone right`. Each press turns it 45°. They are the keyboard and single-tap way to do what a drag does. The row is left out where the stills are shown.
+- **Rest:** the canvas draws only while the phone turns or its screen changes.
 - **Fallback:** a still PNG of the same mockup (rendered from `mockups/`) at each step, swapped by the same progress value; under reduced motion all three steps show stacked with their stills and no pinning.
-- **Mobile (< 1024 px):** no pinning. Steps stack, each followed by its still mockup image (`w-[min(320px,80vw)]`).
+- **Mobile (< 1024 px) [U]:** the same live phone. It sits in a pinned stage `sticky top-0 z-10 h-[66dvh] border-b border-rule bg-paper pt-20`, and the three steps pass beneath it, each in a `h-[72dvh]` list item whose words hold at `sticky top-[66dvh]` until the next step pushes them on. Page scroll stays native.
+- **Mobile fallback:** with reduced motion, data saver, a slow phone or no WebGL2 there is no pinning. Steps stack, each followed by its still mockup image (`w-[min(320px,80vw)]`).
 
 #### 6.1.5 What Pestle checks `#checks` **[U]**
 
@@ -290,12 +303,14 @@ Pestle
 - **Text equivalent:** the same content as an ordered list in the DOM; the SVG is `aria-hidden="true"`.
 - **Link:** `See every source` → `/sources` (Text link).
 - **Mobile:** the map becomes a vertical chain.
+- **Motion [D]:** the heading is painted in (`wipe`). On ≥ 1024 px the scroll draws the connectors from the label, through the drums, to the verdict, and `BANNED` is stamped when they reach it (`scale 1.25→1`, 160 ms). Scrolling back up lifts the stamp and draws the lines back. The three descriptions rise, 60 ms apart. On phones each link of the chain rises as it arrives.
 
 #### 6.1.6 Closing `#start` **[U]**
 
 - **Wrapper:** `bg-ink text-paper py-24 lg:py-36 text-center`.
 - **Line:** `Check before you buy.` in the H2 recipe at `text-[56px] lg:text-[112px] text-paper`.
 - **Button:** ReactDrops **Chromatic Button** labelled `Check a label`, native button semantics, linking to `/check`. Its CSS fallback: the Primary button inverted (`bg-paper text-ink`). Reduced motion: static spectrum.
+- **Motion [D]:** the line is painted in (`wipe`). The button is there from the start and never waits for motion.
 
 #### 6.1.7 Footer **[D]**
 
@@ -307,6 +322,7 @@ Pestle
   - `Example photo: Lordcolus via Wikimedia Commons, CC BY 2.0.`
   - `Built for ForgeHacks December 2026.`
 - **Wordmark:** `PESTLE` in the Footer wordmark recipe, `mt-12 -mb-[0.12em] select-none`, `aria-hidden="true"` (the page already names the product).
+- **Motion [D]:** the six letters rise into place one after another from 85% below, following the last stretch of the scroll, and sink again on the way back up. Links and lines do not move.
 
 ### 6.2 App `/check`
 
@@ -321,21 +337,22 @@ Pestle
 - **Primary:** `Take or choose a photo`, a `<label>` styled as the Primary button wrapping `<input type="file" accept="image/*" capture="environment" class="sr-only">`.
 - **Secondary:** `Try a sample label` opens the Samples sheet.
 - **Note:** `Photos are not stored.` (Small recipe).
+- **After the camera closes without a photo:** a secondary `Choose a photo from your gallery` appears, the same input without `capture`.
 - **Layout:** `mx-auto max-w-[560px] px-5 pt-10 pb-16 flex flex-col gap-4`.
 
 #### 6.2.3 The docket (shared component)
 
-- **Container:** `relative z-10 mx-auto w-full max-w-[560px] bg-paper text-ink lg:ml-[8%] lg:shadow-[0_18px_40px_-20px_rgb(26_23_18/0.35)]` with a perforated top and bottom edge via `mask-image` (repeating radial circles, 6 px radius every 14 px). Off-axis placement on ≥ 1024 px (`lg:ml-[8%]`). **[U]**
+- **Container:** `relative z-10 mx-auto w-full max-w-[560px] bg-paper text-ink lg:ml-[8%] lg:shadow-[0_18px_40px_-20px_rgb(26_23_18/0.35)]` with a perforated top and bottom edge via `mask-image` (repeating radial circles, 6 px radius every 14 px). The mask sits on a layer behind the content, so the stamp and the tag can cross the edge, and the shadow is drawn as a `drop-shadow` that follows the perforation. Off-axis placement on ≥ 1024 px (`lg:ml-[8%]`). **[U]**
 - **Header row:** `flex items-baseline justify-between px-6 pt-8`: `INSPECTION SLIP` (Label recipe) and the check date in Data recipe, e.g. `24 Dec 2026`.
-- **Evidence tag (photo pane):** desktop: the user's photo as a clipped tag `absolute -right-16 top-10 w-[180px] rotate-[3deg] border-2 border-ink bg-paper p-1` with a `2 px` pin mark; tapping it or a row opens it larger in a side panel `lg:fixed lg:right-8 lg:top-24 lg:w-[380px]`. Phones: a thumbnail `w-16 h-16` in the header; the full photo opens in the Photo sheet. On `/slip/[code]` the tag reads `Photo not included`.
+- **Evidence tag (photo pane):** desktop: the user's photo as a clipped tag `absolute -right-16 top-10 w-[180px] rotate-[3deg] border-2 border-ink bg-paper p-1` with a `2 px` pin mark. As built it hangs at `top-[236px]`, because at `top-10` it would cover the verdict stamp. Tapping it or a row opens it larger in a side panel `lg:fixed lg:right-8 lg:top-24 lg:w-[380px]`. Phones: a thumbnail `size-16` in the header, with the stamp lowered to `top-[108px]` to clear it; the full photo opens in the Photo sheet. On `/slip/[code]` the tag reads `Photo not included`.
 - **Verdict zone (airy):** `px-6 pt-10 pb-12` holding the stamp and the subline.
-  - **Stamp:** `absolute right-[-28px] top-[88px] z-20 rotate-[-4deg] border-[5px] px-4 py-2 font-stamp font-black uppercase text-[40px] sm:text-[52px] leading-[0.9]` coloured by verdict (`border-banned text-banned`, `border-hazard text-hazard`, `border-clear text-clear`), with a subtle ink texture mask at 12%. The stamp crosses the docket's right edge by 28 px. Words: `BANNED`, `HIGHLY HAZARDOUS`, `NOT ON THE LISTS`. On ≤ 380 px the stamp sits inside the edge (`right-3`) and shrinks to `text-[36px]` so it stays readable.
+  - **Stamp:** `absolute right-[-28px] top-[88px] z-20 rotate-[-4deg] border-[5px] px-4 py-2 font-stamp font-black uppercase text-[40px] sm:text-[52px] leading-[0.9]` coloured by verdict (`border-banned text-banned`, `border-hazard text-hazard`, `border-clear text-clear`), with a subtle ink texture mask at 12%. The stamp crosses the docket's right edge by 28 px. Words: `BANNED`, `HIGHLY HAZARDOUS`, `NOT ON THE LISTS`. On ≤ 380 px the stamp sits inside the edge (`right-3`) and shrinks to `text-[36px]` so it stays readable. From 381 px up to the docket's full width it crosses by 12 px, because the page margin there is 20 px and 28 px would be cut off by the screen. The sizes follow the docket's own width through container queries.
   - **Glyph + word duplicate for assistive tech:** the stamp is the visual; an `<h2>` reads `Verdict: Banned` etc. (visually hidden is not used; the subline names the verdict in words too).
   - **Subline (Body strong):** by verdict:
     - Banned: `<Ingredient> has been banned in Nigeria since <date>.`
     - Highly hazardous: `<Ingredient> is on <list name>.`
     - Not on the lists: `None of these ingredients is on the NAFDAC ban list, the PAN list or WHO classes Ia and Ib.` followed by Small: `This does not confirm the product is registered or safe.`
-- **Date rail** (only when a manufacture date was read) **[U]**: a vertical rule `absolute left-6 top-[220px] bottom-[auto] w-px bg-ink` with two markers in Data recipe: `Banned from <ban date of the banned ingredient>` (for example `Banned from 1 Jan 2024` for paraquat) and `Made <date as read>`; the made marker sits below the ban marker when made after the ban, with the label `Made after the ban` in `text-banned`.
+- **Date rail** (only when a manufacture date was read) **[U]**: a vertical rule `w-px bg-ink` at the docket's `24px` text margin, under the subline and as long as its markers, with two markers in Data recipe: `Banned from <ban date of the banned ingredient>` (for example `Banned from 1 Jan 2024` for paraquat) and `Made <date as read>`; the made marker sits below the ban marker when made after the ban, with the label `Made after the ban` in `text-banned`.
 - **Product block (dense):** `px-6 py-4 border-t-2 border-ink`: `Product`, `NAFDAC no. <as read>` with Small `As read from the label, not verified.`, `Made <date>` and `Expires <date>` when read.
 - **Ledger:** one Ledger row per ingredient: name (Body strong) and amount (Data), then status chips in a wrapping row: NAFDAC status, PAN list, WHO class with its meaning (`Class Ib: Highly hazardous`), CAS number (Data), and a `Source` Text link. Rows are buttons (`aria-pressed` for the selected row) that drive `selectedIngredientId`.
 - **Actions:** `px-6 pb-8 pt-6 flex flex-wrap gap-3`: `Share slip` (primary), `Check another` (secondary), `See sources` (Text link).
@@ -394,6 +411,7 @@ Real photo: `commons-paraquat-changhua`, CC BY 2.0, Lordcolus, 29 August 2011. E
 | Sheet | swipe down, Close, Escape, Back, outside tap | close | sheet slides away | reopen | keyboard |
 | Photo | pinch, +, −, Reset | zoom | scale changes | Reset | buttons |
 | Mobile menu | tap | open or close | panel reveal | Close, Escape, outside tap | keyboard |
+| 3D phone (landing) | drag with a mouse or finger | the phone turns, and tilts with a mouse | it follows the pointer, `cursor-grab` | drag back, or scroll on and it eases home | `Turn the phone left` and `Turn the phone right`, by tap, Enter or Space |
 
 ### 7.2 States **[U]**
 
@@ -407,7 +425,7 @@ Real photo: `commons-paraquat-changhua`, CC BY 2.0, Lordcolus, 29 August 2011. E
 | Share | | | `Link copied` | `Couldn't copy. Here's the link:` + link text |
 | Shared slip | | | slip | `This slip link is broken.` + `Check a label` |
 | Offline | strip `You're offline. Checking needs a connection.` | | | |
-| Refresh mid-check | | | | `Your photo wasn't kept. Please check it again.` |
+| Refresh mid-check | | | | `Your photo wasn't kept. Please check it again.` + `Carry on with my ingredients` when edits are in `sessionStorage`, which opens Confirm with them |
 | Opera Mini | `This browser can't run Pestle. Open the link in Chrome to check a label.` | | | |
 
 ### 7.3 Motion contracts **[U]** (read the resolved reduced-motion preference everywhere)
@@ -423,18 +441,28 @@ Real photo: `commons-paraquat-changhua`, CC BY 2.0, Lordcolus, 29 August 2011. E
 | Sheets | open / close | `translateY 100%→0` / `0→100%`; backdrop `opacity 0→0.4` | 240 ms out-soft / 200 ms | instant |
 | Mobile menu | open / close | Systaliko default reveal | component default | instant |
 | How it works | scroll progress | step swap on the 3D phone screen; stamp beat at 0.70 | scroll-driven | stacked stills, no pinning |
+| Phone turns with the scroll | section's trip up the screen, both ways | `rotateY` 72° → 34° → 0° → −34° → −72° at 0, 0.25, 0.5, 0.75, 1 | scroll-driven through a spring, stiffness 140, damping 26 | stacked stills, no 3D |
+| Phone turned by hand | drag, or a turn button | 0.5° per pixel, tilt ±24° (mouse only), 45° per press | follows the pointer; spring, stiffness 120, damping 22, on release and on the way home | stacked stills, no 3D |
+| Hero papers part (≥ 1024 px) | hero leaving, both ways | docket `translateY 0→-72px`, `rotate 0→-4°`; fan `translateY 0→56px` | scroll-driven | in place |
+| `wipe`: headings painted in | 20% on screen, once | `clip-path inset` from the right edge to open | 560 ms `--ease-out-soft` | in place |
+| `lift`: the figure `20` uncovered | 20% on screen, once | `clip-path inset` from the top edge to open | 560 ms `--ease-out-soft` | in place |
+| `rise`: text, cards and stills | 20% on screen, once | `opacity 0→1`, `translateY 24px→0` | 400 ms `--ease-out-soft`, 60 to 200 ms apart in a group | in place |
+| Checks map draws (≥ 1024 px) | map crossing the screen, both ways | connectors revealed left to right; at 94% the verdict lands, `scale 1.25→1`, `opacity 0→1` | scroll-driven; stamp 160 ms `--ease-out-soft` | complete |
+| Footer wordmark | end of the page, both ways | each letter `translateY 85%→0`, 8% of the way apart | scroll-driven | in place |
 | Press | pointer down | colour only | 100 ms | same |
 | `Link copied` | copy done | `opacity 0→1→0` | 160 ms in, 2 s hold, 160 ms out | instant in and out |
 
-Still at all times: the landing Why band, page transitions, top bars, footer, `/sources`, the ledger text once landed. Nothing loops except the Reading skeleton shimmer, which stops the moment its field arrives and is static under reduced motion. Interruption: a new selection retargets the highlight from its current position; a new check cancels the old one and its animations.
+Rules for the landing motion: one idea for each section (papers part, a figure is uncovered, a phone turns, a map is drawn, letters rise); only `transform`, `opacity` and `clip-path` move, so nothing shifts the layout; `Check a label` is never held back; anything already on screen when the page starts is left alone; without JavaScript, in print and with reduced motion every word is there at once. Reveals play once. Scroll-driven motion runs both ways.
+
+Still at all times: the figure in the Why band once uncovered (it never counts), page transitions, top bars, footer links and lines, `/sources`, the ledger text once landed. Nothing loops except the Reading skeleton shimmer, which stops the moment its field arrives and is static under reduced motion. Interruption: a new selection retargets the highlight from its current position; a new check cancels the old one and its animations.
 
 ## 8. Responsive
 
 | Context | Layout | Navigation | Must stay visible |
 |---|---|---|---|
-| 360–479 px | single column; stamp inside the docket edge; fan as a scroll row; How it works stacked stills | glass bar + animated menu | verdict word, ingredient names, Share |
+| 360–479 px | single column; stamp inside the docket edge; fan as a scroll row; How it works pinned 3D phone above its steps, or stacked stills (6.1.4) | glass bar + animated menu | verdict word, ingredient names, Share |
 | 480–1023 px | single column, wider gutters | same | same |
-| ≥ 1024 px | landing grids; docket off-axis `lg:ml-[8%]`; photo side panel; pinned How it works with 3D phone | glass bar with links | docket and photo together |
+| ≥ 1024 px | landing grids; docket off-axis `lg:ml-[8%]`; photo side panel; pinned How it works with 3D phone beside its steps | glass bar with links | docket and photo together |
 | Short (`max-height: 640px`) | hero `min-h-auto`, Reading photo `max-h-[30dvh]` | same | Primary action |
 | 200% zoom / large text | everything reflows to one column; stamp moves inside the edge | same | no clipping |
 
@@ -442,7 +470,7 @@ No horizontal page overflow at 360 px. Horizontal scroll only for the sample fan
 
 ## 9. Accessibility **[U]**
 
-WCAG 2.2 AA plus 7:1 for verdict text. Semantic landmarks and one `h1` per route. Visible 3 px `focus` outline on every control. Targets 44 × 44 px minimum. Verdicts always use word plus glyph plus colour. Live regions: polite for reading progress and verdict, assertive only for the offline strip. Sheets are dialogs with focus to the heading and focus return. Decorative canvases, the contour field, the 3D phone and the footer wordmark are `aria-hidden`, with text equivalents present. Pinch zoom stays enabled in the browser. The file input keeps a visible label.
+WCAG 2.2 AA plus 7:1 for verdict text. Semantic landmarks and one `h1` per route. Visible 3 px `focus` outline on every control. Targets 44 × 44 px minimum. Verdicts always use word plus glyph plus colour. Live regions: polite for reading progress and verdict, assertive only for the offline strip. Sheets are dialogs with focus to the heading and focus return. Decorative canvases, the contour field, the 3D phone and the footer wordmark are `aria-hidden`, with text equivalents present. Turning the phone never needs a drag: two labelled buttons do the same (WCAG 2.5.7). Pinch zoom stays enabled in the browser. The file input keeps a visible label.
 
 ## 10. Technical approach **[U]**
 
@@ -450,12 +478,12 @@ WCAG 2.2 AA plus 7:1 for verdict text. Semantic landmarks and one `h1` per route
 |---|---|---|
 | Framework | Next.js 16.5.3 App Router, React 19.3.1, TypeScript 7.1.2, npm | MIT, MIT, Apache-2.0 |
 | Styling | Tailwind CSS 4.3.5 with the `@theme` tokens above | MIT |
-| Motion | `motion` 15.0.3 for stamp, highlight travel, sheets; CSS for the rest | MIT |
+| Motion | `motion` 15.0.3 for stamp, highlight travel, sheets, landing reveals (`useInView`, in `components/ui/Reveal.tsx`) and scroll-driven motion (`useScroll`, `useTransform`, `useSpring`); CSS for the rest | MIT |
 | Registry components | ReactDrops Soap Bubble (needs `html-to-image` 1.11.13), Refracted Text, Topographic Flow, Fan Gallery, Chromatic Button; Systaliko `animated-menu`; installed with the shadcn CLI | ReactDrops Component License 1.0 (notices kept in source); MIT |
 | Pinch zoom | `react-zoom-pan-pinch` 4.4.0 | MIT |
 | Slip codes | `lz-string` 1.5.0 | MIT |
 | Matching | `fastest-levenshtein` 1.0.16 + alias table | MIT |
-| 3D phone | `react-3d-mockups` 0.2.0 with `three` 0.186.x, `@react-three/fiber` 9.8.2, `@react-three/drei` 10.x, lazy loaded in How it works; also used in `mockups/` for gallery images | MIT |
+| 3D phone | `react-3d-mockups` 0.2.0 with `three` 0.186.x, `@react-three/fiber` 9.8.2, `@react-three/drei` 10.x, its `Galaxy` on its `MockupCanvas` inside our own turning group, lazy loaded in How it works; also used in `mockups/` for gallery images | MIT |
 | AI | Adaption REST `POST /api/v1/chat/completions`, Bearer key, server only | Adaption terms |
 | Tests | `vitest` 5.1.2 | MIT |
 | Hosting | Vercel Hobby, route handlers with `maxDuration = 60` | Vercel terms |
@@ -470,7 +498,11 @@ WCAG 2.2 AA plus 7:1 for verdict text. Semantic landmarks and one `h1` per route
 - [ ] No photo leaves the device except in the single read request; nothing is written to any store; shared slips contain results only.
 - [ ] The figure `20` renders final with no count-up.
 - [ ] The tilted stamp crosses the docket edge at ≥ 381 px and sits inside it at ≤ 380 px without clipping.
-- [ ] The landing page loads no 3D code until How it works is near, and none when WebGL2 is missing or reduced motion is on.
+- [ ] The landing page loads no 3D code until How it works is near, and none when WebGL2 is missing, reduced motion or data saver is on, or the phone is slow.
+- [ ] Every landing section has its scroll motion from 7.3, and nothing is still hidden once the footer is reached.
+- [ ] The phone turns one way on the way down and back on the way up, on computers and phones.
+- [ ] The phone can be turned by mouse, finger, buttons and keyboard, a vertical swipe on it still scrolls the page, and it eases home when the page scrolls on.
+- [ ] With reduced motion or without JavaScript every word of the landing page is visible at once.
 - [ ] Every motion in 7.3 obeys reduced motion.
 - [ ] Keyboard-only completion of Check, Confirm, Slip, Share and Samples.
 - [ ] No horizontal overflow at 360 px; contrast measured for every verdict pair.
@@ -487,7 +519,8 @@ WCAG 2.2 AA plus 7:1 for verdict text. Semantic landmarks and one `h1` per route
     - **Paraquat Watch:** record of the Paraquat Watch Nigeria 2026 Report at ageconsearch.umn.edu/record/404814; the figures (20 products, 19 outlets, May to June 2026) come from the report coverage at igrownews.com/paraquat-watch-nigeria-latest-news/. Link both in the footnote.
 - **Checked live on 2026-12-24:** the three fonts in next 16.5.3; the five ReactDrops registry items at `https://reactdrops.dev/r/<name>.json` (`soap-bubble`, `refracted-text`, `topographic-flow`, `fan-gallery`, `chromatic-button`) and Systaliko at `https://systaliko-ui.vercel.app/r/animated-menu.json` all resolve as shadcn registry items. Soap Bubble declares `html-to-image@1.11.13`; animated-menu declares `motion`.
 - **ReactDrops Component License 1.0 (read 2026-12-24):** allows use and modification inside personal and commercial end products; forbids redistributing the components as a standalone library, kit, registry or template; requires the licence and third-party notices to stay in source copies. Pestle ships them inside the app only, with notices kept.
-- **Risks:** reading accuracy on blurry photos; GPU cost of stacking Soap Bubble, Topographic Flow and Refracted Text on low-end phones (each has a still path); react-3d-mockups is version 0.2.0. The only step that needs the user is the Adaption key, which the model test in `BUILD_GUIDE.md` step 5 uses.
+- **Landing motion, research behind it (read 2026-12-24) [R]:** reveal once, move `transform` and `opacity`, keep it short, stagger lightly and respect reduced motion (aicssanimations.com/guides/scroll-animation-examples; ogblocks.dev/blog/scroll-animation-examples; thinkitmedia.com/scroll-animations-a-practical-guide-to-engaging-high-performance-motion-on-the-web/); never delay the call to action (landingpageflow.com/blog/best-way-to-use-animation-on-landing-pages); a 3D product driven by scroll position that also turns by drag (github.com/benkimo6i/3d-product-carousel; lightswind.com/blocks/scroll/animated-3dblock04).
+- **Risks:** reading accuracy on blurry photos; GPU cost of stacking Soap Bubble, Topographic Flow and Refracted Text on low-end phones (each has a still path); the 3D phone adds about 240 KB of compressed code on phones that qualify for it, which is why data saver and slow phones keep the stills; react-3d-mockups is version 0.2.0. The only step that needs the user is the Adaption key, which the model test in `BUILD_GUIDE.md` step 5 uses.
 - **Order:** see `APP_BLUEPRINT.md` section 12.
 
 ## 13. Spec completeness check (run 2026-12-24)
@@ -501,6 +534,7 @@ WCAG 2.2 AA plus 7:1 for verdict text. Semantic landmarks and one `h1` per route
 - [x] Breakpoints are concrete (8).
 - [x] Assets state role, source, licence and fallback (6.1.2, 6.2.6, 6.4).
 - [x] Every package has a named job (10).
+- [x] The scroll motion and the turning phone agree in 1, 2, 3, 6.1, 7.1, 7.3, 8, 9, 10 and 11 (checked after the revision of 2026-12-24).
 - [x] One source of truth drives the slip: `selectedIngredientId` for row, highlight and photo sheet.
 - [x] Counts agree: 4 sample labels plus 1 real photo = 5 sample cards; 3 lists everywhere; 3 verdict words everywhere.
 - [x] Visual verification at real viewports is assigned to `BUILD_GUIDE.md` section 3 (UI) and runs on the built pages.

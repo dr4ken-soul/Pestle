@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FooterWordmark } from "@/components/landing/FooterWordmark";
 import { COMMONS_FILE_PAGE } from "@/lib/samples";
 import { styles } from "@/lib/styles";
 import { cn } from "@/lib/utils";
@@ -29,7 +30,7 @@ export function Footer() {
           <p>Built for ForgeHacks December 2026.</p>
         </div>
       </div>
-      <p aria-hidden="true" className={`${styles.footerWordmark} -mb-[0.12em] mt-12 select-none text-center`}>PESTLE</p>
+      <FooterWordmark />
     </footer>
   );
 }

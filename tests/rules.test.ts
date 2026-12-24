@@ -48,6 +48,7 @@ describe("bundled lists", () => {
   });
 
   it("matches the WHO pages quoted in the specification", () => {
+    /** Finds a WHO row. @param name Its printed name. @returns The row. */
     const find = (name: string) => whoJson.rows.find((row) => row.name === name);
     expect(find("Paraquat")).toMatchObject({ class: "II", table: 3, page: 36 });
     expect(find("Glyphosate")).toMatchObject({ class: "III", table: 4, page: 44 });

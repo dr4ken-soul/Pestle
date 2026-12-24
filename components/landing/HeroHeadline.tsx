@@ -26,7 +26,7 @@ function measureLines(heading: HTMLElement): Drawing | null {
   const context = document.createElement("canvas").getContext("2d");
   if (!context) return null;
   const style = getComputedStyle(heading);
-  const size = parseFloat(style.fontSize);
+  const size = Number.parseFloat(style.fontSize);
   context.font = `800 ${size}px ${style.fontFamily}`;
   context.letterSpacing = style.letterSpacing;
   const box = heading.getBoundingClientRect();
@@ -84,6 +84,7 @@ export function HeroHeadline() {
     } catch {
       // Private browsing can refuse storage. The pass then plays once per page view.
     }
+    /** Finds the letters again, after the font arrives or the width changes. */
     const measure = () => { if (!isGone) setDrawing(measureLines(heading)); };
     document.fonts.load(`800 144px ${getComputedStyle(heading).fontFamily}`).then(() => {
       if (isGone) return;

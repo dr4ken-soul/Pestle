@@ -165,3 +165,11 @@
     animation: none;
   }
 }
+
+@media print {
+  [data-reveal] {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

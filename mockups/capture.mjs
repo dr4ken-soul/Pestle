@@ -25,6 +25,7 @@ function replayReading() {
     const encoder = new TextEncoder();
     const body = new ReadableStream({
       start(controller) {
+        /** Sends events to the page. @param {object[]} events The events. */
         const write = (events) => events.forEach((event) => controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`)));
         write(first);
         window.finishReading = () => { write(rest); controller.close(); };

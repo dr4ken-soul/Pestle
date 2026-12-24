@@ -2,6 +2,7 @@
 
 > Approved by the user on 2026-12-24. This file holds the rules any coding agent must follow on
 > Pestle. It does not repeat the design: that lives in `FRONTEND_SPEC.md` and `APP_BLUEPRINT.md`.
+> Revised on 2026-12-24 at the user's request with the landing motion rules.
 
 ## What Pestle is
 
@@ -41,11 +42,13 @@ A mobile-first web app. A farmer or agro-dealer in Nigeria photographs a pestici
 - Icons: hand-authored inline SVG only, 1.75 px stroke, square ends. No icon package, no emoji, no typed symbols.
 - Loading uses skeleton shimmer, never a spinner.
 - Motion uses `motion` imported from `motion/react`. Every motion obeys reduced motion.
+- **The landing page moves from the hero to the footer (user's instruction).** Every section has one motion idea, listed in `FRONTEND_SPEC.md` 7.3. Do not remove it, and do not add a second idea to a section. Only `transform`, `opacity` and `clip-path` move, `Check a label` never waits, and nothing is hidden without JavaScript, in print or with reduced motion.
+- **The 3D phone turns (user's instruction).** It turns sideways as the page scrolls down, back as it scrolls up, and by hand with a mouse, a finger or its two buttons, on computers and phones. It must never trap page scroll.
 - No em dashes in any interface copy, code comment or document. British English.
 
 ## Mandated tools: install and use them as specified
 
-ReactDrops Soap Bubble, Refracted Text, Topographic Flow, Fan Gallery and Chromatic Button; Systaliko `animated-menu`; `react-3d-mockups` with `three` 0.186.x, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10; `motion` 15.0.3; `react-zoom-pan-pinch` 4.4.0; `lz-string` 1.5.0; `fastest-levenshtein` 1.0.16. Install registry items with `npx shadcn@latest add <url>`, read every installed file and the ReactDrops licence in full, keep licence notices in the source, and preserve configured `false` and `0` values. These are the design. A hand-rolled imitation, a static picture or a quieter effect is a failed build, not a fallback. The still and reduced-motion paths written in the spec are required states of the same component, not substitutes.
+ReactDrops Soap Bubble, Refracted Text, Topographic Flow, Fan Gallery and Chromatic Button; Systaliko `animated-menu`; `react-3d-mockups` with `three` 0.186.x, `@react-three/fiber` 9.8.2 and `@react-three/drei` 10; `motion` 15.0.3; `react-zoom-pan-pinch` 4.4.0; `lz-string` 1.5.0; `fastest-levenshtein` 1.0.16. Install registry items with `npx shadcn@latest add <url>`, read every installed file and the ReactDrops licence in full, keep licence notices in the source, and preserve configured `false` and `0` values. These are the design. A hand-rolled imitation, a static picture or a quieter effect is a failed build, not a fallback. The still, data-saver, slow-phone and reduced-motion paths written in the spec are required states of the same component, not substitutes.
 
 **Mockups rule (user's instruction):** React 3D Mockups is the one mockup tool. There is no alternative tool. If it fails, retry, diagnose and fix until it works, and report a specific blocker only if one exists.
 
@@ -54,6 +57,7 @@ ReactDrops Soap Bubble, Refracted Text, Topographic Flow, Fan Gallery and Chroma
 - TypeScript strict. `camelCase` in JavaScript and TypeScript. A JSDoc comment on every function.
 - Pure functions for rules, matching and slip codes, with vitest tests.
 - Newer requests always win: tag requests with an incrementing id and ignore stale responses.
+- Commits are authored by the repository's owner, `dr4ken-soul`, with no co-author line.
 - Hosting on Vercel Hobby; route handlers set `export const maxDuration = 60`.
 
 ## COMPLETE IMPLEMENTATION RULE

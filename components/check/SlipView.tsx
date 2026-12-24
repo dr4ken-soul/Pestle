@@ -31,6 +31,7 @@ export function SlipView({ slip, photoUrl, isAnimated, onCheckAnother }: { slip:
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  /** Closes the photo and calls the highlight back. */
   const closePhoto = useCallback(() => {
     window.clearTimeout(timer.current);
     setIsPhotoOpen(false);

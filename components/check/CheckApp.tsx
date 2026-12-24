@@ -50,6 +50,23 @@ function saveEdits(ingredients: Ingredient[] | null): void {
 }
 
 /**
+ * Reads back the edits a refresh would otherwise lose. Anything out of shape is ignored.
+ * @returns The rows, or null when none are kept.
+ */
+function loadEdits(): Ingredient[] | null {
+  try {
+    const rows: unknown = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "null");
+    if (!Array.isArray(rows)) return null;
+    const kept = rows.flatMap((row: Partial<Ingredient> | null) => (typeof row?.name === "string" && row.name.trim()
+      ? [{ name: row.name, amount: typeof row.amount === "string" ? row.amount : undefined, confidence: row.confidence === "low" ? "low" as const : "high" as const }]
+      : []));
+    return kept.length > 0 ? kept.map((row, index) => ({ ...row, id: `k${index + 1}` })) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * The whole check: idle, reading, confirm and slip. The step lives in the address bar, the photo only in memory.
  * @param props The listed names offered as suggestions while editing.
  * @returns The app screens.
@@ -67,6 +84,7 @@ export function CheckApp({ knownNames }: { knownNames: string[] }) {
   const [isSamplesOpen, setIsSamplesOpen] = useState(false);
   const [canChooseFile, setCanChooseFile] = useState(false);
   const [isStampFresh, setIsStampFresh] = useState(false);
+  const [keptRows, setKeptRows] = useState<Ingredient[] | null>(null);
 
   const requestId = useRef(0);
   const abort = useRef<AbortController | null>(null);
@@ -122,6 +140,7 @@ export function CheckApp({ knownNames }: { knownNames: string[] }) {
     const controller = new AbortController();
     abort.current = controller;
     const timer = window.setTimeout(() => controller.abort(), CLIENT_TIMEOUT_MS);
+    /** Tells whether this is still the newest request. @returns False once another has started. */
     const isCurrent = () => requestId.current === id;
     const found: Ingredient[] = [];
     let outcome: "done" | "unreadable" | "not_label" | "service_error" = "service_error";
@@ -130,6 +149,8 @@ export function CheckApp({ knownNames }: { knownNames: string[] }) {
     setHasReading(false);
     setSlip(null);
     setNotice(null);
+    setKeptRows(null);
+    saveEdits(null);
     setPhase("sending");
     setMessage("Sending your photo");
     try {
@@ -167,6 +188,8 @@ export function CheckApp({ knownNames }: { knownNames: string[] }) {
       if (found.length === 0) {
         nextRow.current += 1;
         setIngredients([{ id: `i${nextRow.current}`, name: "", confidence: "low" }]);
+      } else {
+        saveEdits(found);
       }
       setHasReading(true);
       setMessage("Confirm ingredients");
@@ -228,6 +251,7 @@ export function CheckApp({ knownNames }: { knownNames: string[] }) {
     } else if (params.get("step")) {
       window.history.replaceState({}, "", "/check");
       setNotice("lost");
+      setKeptRows(loadEdits());
     }
   }, [params, startSample]);
 
@@ -323,6 +347,15 @@ export function CheckApp({ knownNames }: { knownNames: string[] }) {
     window.setTimeout(() => document.querySelector<HTMLInputElement>(`[data-ingredient="${index}"]`)?.focus(), 0);
   };
 
+  /** Goes on with the ingredients kept from before a refresh. The photo and the other fields are gone. */
+  const carryOn = () => {
+    setIngredients(keptRows ?? []);
+    setHasReading(true);
+    setNotice(null);
+    setKeptRows(null);
+    goTo("confirm");
+  };
+
   /** Clears everything for the next product. */
   const checkAnother = () => {
     cancelRequest();
@@ -374,6 +407,9 @@ export function CheckApp({ knownNames }: { knownNames: string[] }) {
             </PhotoInput>
             {canChooseFile ? (
               <PhotoInput className={styles.secondaryButton} hasCamera={false} onPhoto={handlePhoto}>Choose a photo from your gallery</PhotoInput>
+            ) : null}
+            {keptRows ? (
+              <button type="button" onClick={carryOn} className={styles.secondaryButton}>Carry on with my ingredients</button>
             ) : null}
             <button type="button" onClick={() => setIsSamplesOpen(true)} className={styles.secondaryButton}>Try a sample label</button>
             <p className={styles.small}>Photos are not stored.</p>

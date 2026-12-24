@@ -1,16 +1,18 @@
 """Build data/pan-hhp-2024.json from the official PAN International HHP list PDF.
 
-Usage: python3 -I scripts/parse_pan.py <pan.pdf> <output.json> <retrieved_on>
+Usage, from the project folder: python3 -I scripts/parse_pan.py <retrieved_on> < pan.pdf
 
 Needs pdfplumber. The main table (pages 26 to 47) must give 358 numbered rows with no gaps,
 or the run stops and nothing is written.
 """
+import io
 import json
 import re
 import sys
 
 import pdfplumber
 
+OUTPUT = "data/pan-hhp-2024.json"
 SOURCE_URL = "https://www.pan-uk.org/site/wp-content/uploads/PAN_HHP_List_2024.pdf"
 LIST_URL = "https://www.pan-uk.org/site/wp-content/uploads/PAN_HHP_List_2024.pdf"
 EDITION = "PAN International List of Highly Hazardous Pesticides, December 2024"
@@ -79,9 +81,9 @@ def names_of(row, printed):
     if row in NAMES:
         return NAMES[row]
     text = re.sub(r"- (?=\w)", "-", printed)
-    text = re.sub(r"\s*>\s*\d+\s*g/L", "", text)
+    text = re.sub(r" ?> ?\d+ ?g/L", "", text)
     parts = re.split(r";\s*| / |,\s+(?=[A-Z])", text)
-    names = [re.sub(r"\s*\([a-z][^)]*\)|\s+and its (?:salts|compounds)|\*+", "", part).strip() for part in parts]
+    names = [re.sub(r" ?\([a-z][^()]*\)| and its (?:salts|compounds)|\*+", "", part).strip() for part in parts]
     return list(dict.fromkeys(name for name in names if name))
 
 
@@ -108,20 +110,20 @@ def group_members(pdf):
                 current = group
                 members[current] = []
                 continue
-            match = re.match(r"^(.*?)\s+(?:\d{2,7}-\d{2}-\d|unknown)$", line)
-            if current and match:
+            printed, _, number = line.rpartition(" ")
+            if current and printed and re.fullmatch(r"\d{2,7}-\d{2}-\d|unknown", number):
                 # The PDF sets a stray space after some letters b, as in "Trib utyltin".
-                name = re.sub(r"(?<=\w)b (?=[a-z])|\bb (?=[a-z])", "b", match.group(1).strip())
-                name = re.sub(r"\s*\(.*\)$", "", name)
+                name = re.sub(r"(?<=\w)b (?=[a-z])|\bb (?=[a-z])", "b", printed.strip())
+                name = name.partition("(")[0].rstrip() if name.endswith(")") else name
                 members[current] += [part.strip() for part in re.split(r";|, (?=methylarsonic)", name)]
     return members
 
 
 def main():
     """Parse, check and write the list."""
-    path, output, retrieved_on = sys.argv[1:4]
+    retrieved_on = sys.argv[1]
     rows = []
-    with pdfplumber.open(path) as pdf:
+    with pdfplumber.open(io.BytesIO(sys.stdin.buffer.read())) as pdf:
         members = group_members(pdf)
         for page in pdf.pages[25:47]:
             marks = [word for word in page.extract_words() if word["text"] == "1"]
@@ -156,7 +158,7 @@ def main():
         extra = members.get(row["row"], [])
         row["names"] = list(dict.fromkeys(row["names"] + extra))
         row.update(source_url=SOURCE_URL, edition=EDITION, retrieved_on=retrieved_on)
-    with open(output, "w", encoding="utf-8") as handle:
+    with open(OUTPUT, "w", encoding="utf-8") as handle:
         handle.write('{"list_url":' + json.dumps(LIST_URL) + ',"rows":[\n')
         handle.write(",\n".join(json.dumps(row, ensure_ascii=False) for row in rows))
         handle.write("\n]}\n")

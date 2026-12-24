@@ -49,7 +49,7 @@ export function Nav({ isSolid = false }: { isSolid?: boolean }) {
                   {link.name}
                 </Link>
               ))}
-              <Link href="/check" className={cn(styles.primaryButton, "h-10 px-4")}>Check a label</Link>
+              <Link href="/check" className={cn(styles.primaryButton, "relative h-10 px-4 before:absolute before:inset-x-0 before:-inset-y-0.5")}>Check a label</Link>
               <AnimatedMenuButton className="-mr-3 lg:hidden">
                 <AnimatedMenuButtonToggleIcon size="md" aria-hidden="true" />
               </AnimatedMenuButton>

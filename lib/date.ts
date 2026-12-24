@@ -50,20 +50,20 @@ function expandYear(text: string): number {
  */
 export function parseLabelDate(text: string | undefined): LabelDate | null {
   if (!text) return null;
-  const clean = text.trim().replace(/(\d)(st|nd|rd|th)\b/gi, "$1");
+  const clean = text.trim().replace(/\s+/g, " ").replace(/(\d)(st|nd|rd|th)\b/gi, "$1");
 
   const iso = /^(\d{4})[-/.](\d{1,2})(?:[-/.](\d{1,2}))?$/.exec(clean);
   if (iso) {
     return validate({ year: Number(iso[1]), month: Number(iso[2]), ...(iso[3] ? { day: Number(iso[3]) } : {}) });
   }
-  const dayFirst = /^(\d{1,2})\s*[-/.\s]\s*(\d{1,2})\s*[-/.\s]\s*(\d{4}|\d{2})$/.exec(clean);
+  const dayFirst = /^(\d{1,2})(?: ?[-/.] ?| )(\d{1,2})(?: ?[-/.] ?| )(\d{4}|\d{2})$/.exec(clean);
   if (dayFirst) {
     return validate({ day: Number(dayFirst[1]), month: Number(dayFirst[2]), year: expandYear(dayFirst[3]) });
   }
-  const monthYear = /^(\d{1,2})\s*[-/.\s]\s*(\d{4}|\d{2})$/.exec(clean);
+  const monthYear = /^(\d{1,2})(?: ?[-/.] ?| )(\d{4}|\d{2})$/.exec(clean);
   if (monthYear) return validate({ month: Number(monthYear[1]), year: expandYear(monthYear[2]) });
 
-  const worded = /^(?:(\d{1,2})[\s\-/.,]*)?([A-Za-z]{3,9})[\s\-/.,]*(?:(\d{1,2})[\s,]+)?(\d{4}|\d{2})$/.exec(clean);
+  const worded = /^(?:(\d{1,2})[ \-/.,]{0,3})?([A-Za-z]{3,9})[ \-/.,]{0,3}(?:(\d{1,2})[ ,]{1,3})?(\d{4}|\d{2})$/.exec(clean);
   if (worded) {
     const month = monthFromWord(worded[2]);
     if (month === null) return null;

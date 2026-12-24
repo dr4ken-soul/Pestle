@@ -77,3 +77,13 @@ export function HazardGlyph(props: IconProps) {
 export function ClearGlyph(props: IconProps) {
   return <Icon {...props}><path d="M4 4h16v16H4zM8 12.5l3 3 5.5-7" /></Icon>;
 }
+
+/** Arrow curling to the left. @param props Icon props. @returns The icon. */
+export function TurnLeftIcon(props: IconProps) {
+  return <Icon {...props}><path d="M4 5v6h6M4.5 11A8 8 0 1 1 6 17.5" /></Icon>;
+}
+
+/** Arrow curling to the right. @param props Icon props. @returns The icon. */
+export function TurnRightIcon(props: IconProps) {
+  return <Icon {...props}><path d="M20 5v6h-6M19.5 11A8 8 0 1 0 18 17.5" /></Icon>;
+}

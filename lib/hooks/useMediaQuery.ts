@@ -8,6 +8,7 @@ import { useCallback, useSyncExternalStore } from "react";
  * @returns Whether it matches now.
  */
 export function useMediaQuery(query: string): boolean {
+  /** Listens for changes. @param onChange Called on each one. @returns A function that stops listening. */
   const subscribe = useCallback((onChange: () => void) => {
     const list = window.matchMedia(query);
     list.addEventListener("change", onChange);

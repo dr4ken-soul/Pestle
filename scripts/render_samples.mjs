@@ -28,6 +28,7 @@ const LABELS = [
  * @returns {string} The SVG.
  */
 function drawLabel(label) {
+  /** Draws one printed line. @param {number} y Its height. @param {string} name Its title. @param {string} value Its text. @returns {string} The SVG. */
   const row = (y, name, value) => `
     <text x="110" y="${y}" class="b" font-size="34" fill="${INK}">${name}</text>
     <text x="560" y="${y}" class="m" font-size="38" fill="${INK}">${value}</text>

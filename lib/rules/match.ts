@@ -13,6 +13,9 @@ const KEEP_WHOLE = new Set(["ethylene", "methylene", "propylene", "calcium", "so
 
 const AMOUNT = /\b\d+(?:[.,]\d+)?\s*(?:g\s*\/\s*(?:l|kg)|gm?\s*\/\s*lt?r?|mg\s*\/\s*(?:l|kg)|%(?:\s*(?:w\s*\/\s*[wv]|v\s*\/\s*v))?)/gi;
 
+/** One bracketed part with no brackets inside it. Applied twice, it clears one part nested in another. */
+const BRACKETED = /\([^()]*\)/g;
+
 /**
  * Reduces an ingredient name to a comparable form without changing which substance it names.
  * @param name The name as printed, typed or listed.
@@ -28,7 +31,8 @@ export function normaliseName(name: string): string {
     .replace(/β/g, "beta ")
     .replace(/γ/g, "gamma ")
     .replace(AMOUNT, " ")
-    .replace(/\([^)]*\)/g, " ")
+    .replace(BRACKETED, " ")
+    .replace(BRACKETED, " ")
     .replace(/[-_/*†‡:.]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -54,7 +58,7 @@ export function stripSalt(normalised: string): string {
 export function activePart(normalised: string): string {
   const salt = /\b(?:salt|ester|form)s? of (.+)$/.exec(normalised);
   const named = salt ? salt[1] : normalised;
-  return named.replace(/\s+(?:as|in the form of)\s.+$/, "").trim() || normalised;
+  return named.split(" as ")[0].split(" in the form of ")[0].trim() || normalised;
 }
 
 /**

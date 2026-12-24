@@ -26,9 +26,9 @@ function Outside({ href, children }: { href: string; children: ReactNode }) {
   return <a href={href} target="_blank" rel="noreferrer" className={LINK}>{children}</a>;
 }
 
-const LISTS: { title: string; rows: [string, ReactNode][] }[] = [
+const LISTS: { id: string; title: string; rows: [string, ReactNode][] }[] = [
   {
-    title: "NAFDAC bans",
+    id: "nafdac", title: "NAFDAC bans",
     rows: [
       ["Edition", `Fifteen active ingredients, with every phase-out ended by ${formatLong(nafdac.in_force_from)}`],
       ["Published by", nafdac.published_by],
@@ -39,7 +39,7 @@ const LISTS: { title: string; rows: [string, ReactNode][] }[] = [
     ],
   },
   {
-    title: "PAN list of highly hazardous pesticides",
+    id: "pan", title: "PAN list of highly hazardous pesticides",
     rows: [
       ["Edition", `December 2024, ${pan.rows.length} entries`],
       ["Published by", "Pesticide Action Network International"],
@@ -50,7 +50,7 @@ const LISTS: { title: string; rows: [string, ReactNode][] }[] = [
     ],
   },
   {
-    title: "WHO hazard classes",
+    id: "who", title: "WHO hazard classes",
     rows: [
       ["Edition", `Recommended Classification of Pesticides by Hazard, 2019 edition, ${who.rows.length} entries`],
       ["Published by", "World Health Organization"],
@@ -70,13 +70,13 @@ const RULES = [
 ];
 
 /**
- * One list as a ledger table.
- * @param props The list's name and lines.
+ * One list as a ledger table, with an anchor of its own.
+ * @param props The anchor, the list's name and its lines.
  * @returns The table.
  */
-function ListTable({ title, rows }: { title: string; rows: [string, ReactNode][] }) {
+function ListTable({ id, title, rows }: { id: string; title: string; rows: [string, ReactNode][] }) {
   return (
-    <table className="w-full border-t-2 border-ink text-left">
+    <table id={id} className="w-full border-t-2 border-ink text-left">
       <caption className="pb-4 text-left font-stamp text-[28px] font-bold uppercase leading-[1] text-ink lg:text-[36px]">{title}</caption>
       <tbody>
         {rows.map(([name, value]) => (
@@ -105,7 +105,7 @@ export default function SourcesPage() {
           Pestle checks each active ingredient against three public lists. Every row it holds keeps its source, its edition and the day it was copied, 24 December 2026.
         </p>
         <div className="mt-14 flex flex-col gap-16">
-          {LISTS.map((list) => <ListTable key={list.title} {...list} />)}
+          {LISTS.map((list) => <ListTable key={list.id} {...list} />)}
         </div>
 
         <section aria-labelledby="decides" className="mt-20">

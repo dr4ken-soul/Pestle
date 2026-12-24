@@ -2,7 +2,7 @@
 
 > Approved by the user on 2026-12-24. This is the build plan for the coding agent, not a log.
 > Read `CLAUDE.md` first. Design values come from `FRONTEND_SPEC.md`; architecture from
-> `APP_BLUEPRINT.md`.
+> `APP_BLUEPRINT.md`. Revised on 2026-12-24 with the landing scroll motion and the turning 3D phone.
 
 ## 0. Complete implementation rule
 
@@ -19,14 +19,14 @@
 ## 2. Build sequence
 
 1. **Scaffold.** `npx create-next-app@latest` with TypeScript, Tailwind, App Router, npm. Add the `@theme` tokens from `FRONTEND_SPEC.md` 4.1, the fonts, the grain layer and the icon set (4.5). Add `.env.example` and git-ignore `.env*`.
-2. **Lists.** Write `scripts/parse_pan.py` (pdfplumber 0.11.11) against the PAN HHP list December 2024 PDF; output `data/pan-hhp-2024.json` with CAS, name and criteria flags; assert the row count equals the PDF's last row number. Hand-enter `data/who-2019.json` (classes Ia, Ib, II, III, U, O with page references) and `data/nafdac-bans.json` with all 15 banned actives and dates exactly as listed in `FRONTEND_SPEC.md` section 12, each with its NAFDAC source URL. Store the four household-only reclassifications (from 1 January 2027) as data with no verdict effect. Never add an unsourced row.
+2. **Lists.** Write `scripts/parse_pan.py` (pdfplumber 0.11.11) against the PAN HHP list December 2024 PDF; output `data/pan-hhp-2024.json` with CAS, name and criteria flags; assert the row count equals the PDF's last row number. Write `scripts/parse_who.py` against the WHO 2019 PDF; output `data/who-2019.json` (classes Ia, Ib, II, III, U, O with page references) and stop if a class disagrees with the book's index. Hand-enter `data/nafdac-bans.json` with all 15 banned actives and dates exactly as listed in `FRONTEND_SPEC.md` section 12, each with its NAFDAC source URL. Store the four household-only reclassifications (from 1 January 2027) as data with no verdict effect. Never add an unsourced row.
 3. **Rules.** `lib/rules/verdict.ts` (R1 to R4) and `lib/rules/match.ts` (normalise case and salt names such as "paraquat dichloride" to "paraquat", aliases, Levenshtein ≤ 2 for names of 6 letters or more). Tests for every sample's expected verdict.
 4. **Samples.** Draw the four sample labels as SVG with the sample banner, export PNG to `public/samples/`. Assert in tests that glyphosate is PAN row 191 and that azoxystrobin is absent from the parsed PAN data, as sourced in `FRONTEND_SPEC.md` section 12. Add the Commons photo with its credit.
 5. **Read route.** `app/api/read/route.ts`: accept the resized image, call Adaption with the image as base64 `image_url`, request one JSON object, validate it in `lib/read/parse.ts`, stream NDJSON events (`APP_BLUEPRINT.md` 5.1), 30 s timeout, AbortController. Run the model test: both `gemma-4-31b-it` and `qwen3.5-397b` on the private official label PDFs (rendered to images) and the samples; record which read the ingredient lines correctly; set `ADAPTION_MODEL` to the winner.
 6. **Check app.** `/check` Idle, Reading (shimmer lines, live region), Confirm (editable rows, datalist, `Check this` marks), Slip (docket, stamp beat, date rail, ledger, evidence tag), the client resize (2048 px, JPEG 0.85), step in the URL, `sessionStorage` for edits, request ids.
 7. **Sheets and sharing.** Samples sheet, Photo sheet with react-zoom-pan-pinch and + − Reset, Web Share with copy fallback, `/slip/[code]` with lz-string, print stylesheet.
 8. **Sources page.** Ledger tables, rules in plain words, limits, image credits.
-9. **Landing.** Install the five ReactDrops components from `https://reactdrops.dev/r/<name>.json` and Systaliko `animated-menu` from `https://systaliko-ui.vercel.app/r/animated-menu.json` with the shadcn CLI; read every file and keep the licence headers; configure to tokens only. Build Nav, Hero (Refracted Text once, Topographic Flow over grain, example docket crossing the headline, Fan Gallery), Why (static `20`), How it works (sticky stage, lazy react-3d-mockups phone showing the docket states, still images fallback), Checks (SVG capability map plus list), Closing (Chromatic Button), Footer (big wordmark).
+9. **Landing.** Install the five ReactDrops components from `https://reactdrops.dev/r/<name>.json` and Systaliko `animated-menu` from `https://systaliko-ui.vercel.app/r/animated-menu.json` with the shadcn CLI; read every file and keep the licence headers; configure to tokens only. Build Nav, Hero (Refracted Text once, Topographic Flow over grain, example docket crossing the headline, Fan Gallery), Why (`20`, uncovered whole, never counted), How it works (sticky stage on computers and phones, lazy react-3d-mockups phone showing the docket states, still images fallback), Checks (SVG capability map plus list), Closing (Chromatic Button), Footer (big wordmark). Then add the scroll motion from `FRONTEND_SPEC.md` 7.3, one motion idea for each section from the hero to the footer, and make the phone turn with the scroll in both directions, by mouse, by finger and by its two buttons (`FRONTEND_SPEC.md` 6.1.4).
 10. **Mockups.** In `mockups/`, render the angled 3D phone with real Playwright captures of `/check` at 390 × 844 for the Devpost gallery and the How it works stills. React 3D Mockups only; retry until it works.
 11. **Deploy.** Vercel Hobby, environment variables set, production build grepped for the key prefix, public URL recorded.
 
@@ -36,7 +36,8 @@
 - **Reading:** a malformed model reply produces `unreadable`; a non-label photo produces `not_label`; a 30 s stall produces the service error with the photo kept; Cancel aborts.
 - **Privacy:** no photo bytes in logs, storage or the slip code; the key absent from the client bundle.
 - **UI:** keyboard-only run of Check, Confirm, Slip, Share and Samples; 360 × 640 with no horizontal overflow; the stamp inside the edge at ≤ 380 px; reduced motion removes every transform listed in `FRONTEND_SPEC.md` 7.3; the shimmer stops when each field arrives; contrast measured on all verdict pairs; Opera Mini notice shows without JavaScript.
-- **Landing performance:** no 3D code requested until How it works is near; none at all without WebGL2 or with reduced motion; Topographic Flow paused when hidden.
+- **Landing motion:** every reveal has arrived by the time the footer is reached; the phone turns down the page and back up it; mouse drag, finger drag, both buttons and the keyboard turn it; a vertical swipe on the phone scrolls the page; it eases home on the next scroll; with reduced motion, without JavaScript and in print nothing is hidden or shifted; layout shift stays under 0.1.
+- **Landing performance:** no 3D code requested until How it works is near; none at all without WebGL2, with reduced motion, with data saver or on a slow phone; the phone's canvas draws nothing at rest; Topographic Flow paused when hidden.
 - **Live proof:** one real run on the deployed URL with the Commons paraquat photo returning `BANNED` with the NAFDAC date and source.
 
 ## 4. Sponsor prizes

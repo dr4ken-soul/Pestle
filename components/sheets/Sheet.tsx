@@ -39,6 +39,7 @@ export function Sheet({ title, onClose, children, className }: SheetProps) {
   useEffect(() => {
     const dialog = dialogRef.current;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    /** Closes the sheet when the user goes back. */
     const handlePopState = () => onCloseRef.current();
     if (dialog && !dialog.open) dialog.showModal();
     headingRef.current?.focus();

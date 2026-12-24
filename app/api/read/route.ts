@@ -31,6 +31,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
+      /** Writes one event as a line of JSON. @param event The event. */
       const send = (event: ReadEvent) => controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
       try {
         const label = new LabelReader();
