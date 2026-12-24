@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">
+  <style>.s{font-family:"Big Shoulders Stencil",sans-serif;font-weight:900}.b{font-family:"Atkinson Hyperlegible Next",sans-serif;font-weight:700}.m{font-family:"Atkinson Hyperlegible Mono",monospace;font-weight:600}</style>
+  <rect width="1200" height="1600" fill="#F4EFE4"/>
+  <rect width="1200" height="104" fill="#1A1712"/>
+  <text x="600" y="66" class="b" font-size="39" fill="#F4EFE4" text-anchor="middle" textLength="1120">SAMPLE LABEL MADE FOR THIS DEMO. NOT A REAL PRODUCT.</text>
+  <rect y="104" width="1200" height="700" fill="#86130C"/>
+  <text x="80" y="290" class="s" font-size="150" fill="#F4EFE4" fill-opacity=".72">DEMO</text>
+  <text x="76" y="500" class="s" font-size="236" fill="#F4EFE4" textLength="1040" lengthAdjust="spacingAndGlyphs">WEEDCLEAR</text>
+  <text x="80" y="690" class="s" font-size="150" fill="#F4EFE4">200 SL</text>
+  <text x="84" y="762" class="b" font-size="42" letter-spacing="6" fill="#F4EFE4">HERBICIDE</text>
+  <g transform="translate(960 548)" fill="none" stroke="#F4EFE4" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"><path d="M0 220V20M0 150C-60 140-95 105-100 50C-45 55-10 90 0 150M0 110C55 100 90 65 95 10C40 15 8 55 0 110M0 220C-40 205-75 210-110 235M0 220C40 205 75 210 110 235"/></g>
+  <rect x="70" y="860" width="1060" height="286" fill="#EAE2D0" stroke="#1A1712" stroke-width="6"/>
+  <text x="110" y="926" class="b" font-size="36" letter-spacing="3" fill="#1A1712">ACTIVE INGREDIENT</text>
+  <text x="110" y="1030" class="b" font-size="74" fill="#1A1712">Paraquat dichloride</text>
+  <text x="1090" y="1030" class="m" font-size="62" fill="#1A1712" text-anchor="end">276 g/L</text>
+  <text x="110" y="1104" class="m" font-size="42" fill="#1A1712">(paraquat 200 g/L)</text>
+  
+    <text x="110" y="1228" class="b" font-size="34" fill="#1A1712">NAFDAC No.</text>
+    <text x="560" y="1228" class="m" font-size="38" fill="#1A1712">DEMO-0001</text>
+    <path d="M110 1252H1090" stroke="#1A1712" stroke-opacity=".3" stroke-width="2"/>
+  
+    <text x="110" y="1306" class="b" font-size="34" fill="#1A1712">Batch No.</text>
+    <text x="560" y="1306" class="m" font-size="38" fill="#1A1712">WC-0325</text>
+    <path d="M110 1330H1090" stroke="#1A1712" stroke-opacity=".3" stroke-width="2"/>
+  
+    <text x="110" y="1384" class="b" font-size="34" fill="#1A1712">Manufacture date</text>
+    <text x="560" y="1384" class="m" font-size="38" fill="#1A1712">03/2025</text>
+    <path d="M110 1408H1090" stroke="#1A1712" stroke-opacity=".3" stroke-width="2"/>
+  
+    <text x="110" y="1462" class="b" font-size="34" fill="#1A1712">Expiry date</text>
+    <text x="560" y="1462" class="m" font-size="38" fill="#1A1712">03/2027</text>
+    <path d="M110 1486H1090" stroke="#1A1712" stroke-opacity=".3" stroke-width="2"/>
+  <text x="110" y="1548" class="b" font-size="34" fill="#1A1712">Net content: 1 litre</text>
+  </svg>

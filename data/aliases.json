@@ -1,0 +1,41 @@
+{
+  "note": "Other names for the same substance. 'who_index' pairs come from the 'see' entries in the index of the WHO 2019 book. 'same_cas' pairs share one CAS number in the PAN 2024 and WHO 2019 lists. 'label_photo' pairs are printed together on the paraquat bottle in the Commons photo, which its page describes as paraquat.",
+  "sources": {
+    "who_index": "https://iris.who.int/server/api/core/bitstreams/36c193cd-2362-46d1-be00-fef570d80037/content",
+    "same_cas": "https://www.pan-uk.org/site/wp-content/uploads/PAN_HHP_List_2024.pdf",
+    "label_photo": "https://commons.wikimedia.org/wiki/File:Bottle_of_Paraquat_as_pesticide,_at_Changhua_20110829.jpg"
+  },
+  "retrieved_on": "2026-12-24",
+  "aliases": {
+    "BHC": "HCH",
+    "Cacodylic acid": "Dimethylarsinic acid",
+    "Carbofos": "Malathion",
+    "Maldison": "Malathion",
+    "DDVP": "Dichlorvos",
+    "DEET": "Diethyltoluamide",
+    "Disodium tetraborate": "Borax",
+    "DMDS": "Dimethyl disulfide",
+    "DSMA": "Methylarsonic acid",
+    "Iodomethane": "Methyl iodide",
+    "Lindane": "Gamma-HCH, Lindane",
+    "Gamma-HCH": "Lindane",
+    "Gamma-HCH, Lindane": "Lindane",
+    "Methyl-parathion": "Parathion-methyl",
+    "PCP": "Pentachlorophenol",
+    "Sevin": "Carbaryl",
+    "TBTO": "Bis(tributyltin) oxide",
+    "Thiophos": "Parathion",
+    "Alpha-chlorohydrin": "3-Chloro-1,2-propanediol",
+    "3-Chloro-1,2-propanediol": "Alpha-chlorohydrin",
+    "Chlorethoxyphos": "Chlorethoxyfos",
+    "Chlorethoxyfos": "Chlorethoxyphos",
+    "Pentachlorophenol": "Pentachlorphenol",
+    "Pentachlorphenol": "Pentachlorophenol",
+    "Tebupirimifos": "Tebupirimfos",
+    "Tebupirimfos": "Tebupirimifos",
+    "TCA": "Trichloroacetic acid",
+    "Trichloroacetic acid": "TCA",
+    "巴拉刈": "Paraquat",
+    "1,1'-Dimethyl-4,4'-bipyridylium dichloride": "Paraquat"
+  }
+}

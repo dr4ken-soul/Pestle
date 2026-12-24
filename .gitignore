@@ -1,0 +1,41 @@
+# dependencies
+/node_modules
+
+# testing
+/coverage
+/test-results
+/playwright-report
+
+# next.js
+/.next/
+/out/
+/build
+
+# misc
+.DS_Store
+*.pem
+*.key
+*.p12
+npm-debug.log*
+
+# secrets: every env file except the blank example
+.env
+.env.*
+.env.local
+!.env.example
+
+# private test inputs: official manufacturer label PDFs must never be committed
+/private/
+/private-labels/
+*.pdf
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# python
+__pycache__/
+.venv/

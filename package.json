@@ -1,0 +1,41 @@
+{
+  "name": "pestle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Photograph a pesticide label and see whether its active ingredients are banned in Nigeria or highly hazardous, with the source of every claim.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "model-test": "MODEL_TEST=1 vitest run tests/model-test.test.ts"
+  },
+  "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "fastest-levenshtein": "1.0.16",
+    "html-to-image": "1.11.13",
+    "lz-string": "1.5.0",
+    "motion": "15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-3d-mockups": "0.2.0",
+    "react-dom": "19.3.1",
+    "react-zoom-pan-pinch": "4.4.0",
+    "tailwind-merge": "3.7.3",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.186",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
