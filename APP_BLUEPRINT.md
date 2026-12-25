@@ -192,14 +192,17 @@ Each JSON row carries `source_url`, `edition`, `retrieved_on`. `pan-hhp-2024.jso
 
 | Integration | Purpose | Data sent | Auth | Failure |
 |---|---|---|---|---|
-| Adaption chat completions | read the label photo | one resized photo + prompt | `ADAPTION_API_KEY`, server only | `service_error`, retry kept |
+| Adaption chat completions | read the label photo | one resized photo + prompt | `ADAPTION_API_KEY`, server only | busy replies (429, 5xx) are tried again up to twice after the wait Adaption asks for, inside the 30 s limit; then `service_error`, retry kept |
 | Web Share API | share slip link | the link only | user action | copy fallback |
 | Camera via file input | take a photo | none until the user chooses | browser permission | gallery fallback message |
 
-- **User data:** the label photo only, sent once to Adaption for reading, never written to disk, a database or logs. **[D]**
+- **User data:** the label photo only, sent once to Adaption for reading (again only when Adaption refuses the first request as busy or for its format), never written to disk, a database or logs. **[D]**
 - **Persistence:** confirm edits in `sessionStorage` on the device; nothing on the server.
 - **Secrets:** `.env.local` only; `.env*` git-ignored; build output grepped for the key prefix before deploy.
 - **Model choice:** test `gemma-4-31b-it` and `qwen3.5-397b` on the private official label PDFs and keep the more accurate one in `ADAPTION_MODEL`. **[U]** Prices **[R]** Adaption models page, read 2026-12-24: 0.09 / 0.34 and 0.55 / 3.50 credits per million input / output tokens.
+- **Model test result (2026-12-25, on the live site):** `gemma-4-31b-it` is the model in use. Test set: the four sample labels clean, dim and tilted, and small and blurred; the real Commons paraquat photo; five harder drawn labels (two ingredients, small print, French, no dates, a printed instruction aimed at the reader); one picture that is not a label and one that cannot be read. No official label PDFs were available, so more real labels are still worth testing.
+  - `gemma-4-31b-it`: every ingredient, amount, NAFDAC number and date it returned was right, in about 2 s. One reading out of about fifty came back `unreadable` and was right on the next try. It sometimes leaves the word `DEMO` off the product name, which no verdict uses.
+  - `qwen3.5-397b`: just as accurate when it finished, but it mostly took 10 to 20 s and passed the 30 s limit on the real photo four times out of five.
 
 ## 7. Component responsibilities
 

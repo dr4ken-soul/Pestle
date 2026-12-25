@@ -57,7 +57,7 @@ npm run dev
 | Variable | What it is |
 |---|---|
 | `ADAPTION_API_KEY` | Your Adaption key. It is used only on the server. |
-| `ADAPTION_MODEL` | The model that reads labels, chosen with `npm run model-test`. |
+| `ADAPTION_MODEL` | The model that reads labels. Pestle runs on `gemma-4-31b-it`, chosen by testing it against `qwen3.5-397b`. |
 
 Without them the app runs, but reading a label ends in "Can't reach the checker right now."
 
