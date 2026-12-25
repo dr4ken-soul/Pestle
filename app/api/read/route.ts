@@ -35,7 +35,10 @@ export async function POST(request: Request): Promise<Response> {
       const send = (event: ReadEvent) => controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
       try {
         const label = new LabelReader();
-        for await (const chunk of readLabel(file, signal)) label.push(chunk).forEach(send);
+        for await (const chunk of readLabel(file, signal)) {
+          label.push(chunk).forEach(send);
+          if (label.isFinished) break;
+        }
         send(label.finish());
       } catch (error) {
         if (cancel.signal.aborted || request.signal.aborted) return;

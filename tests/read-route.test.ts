@@ -78,8 +78,38 @@ describe("POST /api/read", () => {
     expect(await eventsOf(await POST(requestWith(PHOTO)))).toEqual([{ type: "error", code: "not_label" }]);
   });
 
+  it("waits as asked when Adaption is busy, then reads the label", async () => {
+    const replies = [new Response("busy", { status: 429, headers: { "Retry-After": "0" } }), streamed(GOOD)];
+    const call = vi.fn(async () => replies.shift() as Response);
+    vi.stubGlobal("fetch", call);
+    expect((await eventsOf(await POST(requestWith(PHOTO)))).map((event) => event.type)).toEqual(["ingredient", "done"]);
+    expect(call).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not wait longer than the user would, and stops after three tries", async () => {
+    const long = vi.fn(async () => new Response("busy", { status: 429, headers: { "Retry-After": "60" } }));
+    vi.stubGlobal("fetch", long);
+    expect(await eventsOf(await POST(requestWith(PHOTO)))).toEqual([{ type: "error", code: "service_error" }]);
+    expect(long).toHaveBeenCalledOnce();
+    const busy = vi.fn(async () => new Response("busy", { status: 503, headers: { "Retry-After": "0" } }));
+    vi.stubGlobal("fetch", busy);
+    expect(await eventsOf(await POST(requestWith(PHOTO)))).toEqual([{ type: "error", code: "service_error" }]);
+    expect(busy).toHaveBeenCalledTimes(3);
+  });
+
+  it("keeps a complete reading when the stream breaks after it, and only then", async () => {
+    const broken = `data: ${JSON.stringify({ error: { code: "server_error", message: "secret detail" } })}\n\n`;
+    const good = await streamed(GOOD).text();
+    vi.stubGlobal("fetch", async () => new Response(good.replace("data: [DONE]\n\n", broken)));
+    expect((await eventsOf(await POST(requestWith(PHOTO)))).at(-1)).toEqual({ type: "done" });
+    vi.stubGlobal("fetch", async () => new Response(good.slice(0, good.length / 2 - (good.length / 2) % 1).replace(/data:[^\n]*$/, "") + broken));
+    expect((await eventsOf(await POST(requestWith(PHOTO)))).at(-1)).toEqual({ type: "error", code: "service_error" });
+    expect(logged.join(" ")).toContain("server_error");
+    expect(logged.join(" ")).not.toContain("secret detail");
+  });
+
   it("reports a refused call or a missing key as a service error, without logging the photo or the key", async () => {
-    vi.stubGlobal("fetch", async () => new Response("no", { status: 503 }));
+    vi.stubGlobal("fetch", async () => new Response("no", { status: 401 }));
     expect(await eventsOf(await POST(requestWith(PHOTO)))).toEqual([{ type: "error", code: "service_error" }]);
     vi.stubEnv("ADAPTION_API_KEY", "");
     expect(await eventsOf(await POST(requestWith(PHOTO)))).toEqual([{ type: "error", code: "service_error" }]);

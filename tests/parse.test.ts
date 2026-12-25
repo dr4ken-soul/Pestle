@@ -51,6 +51,12 @@ describe("LabelReader", () => {
     expect(readAll(`\`\`\`json\n${JSON.stringify(REPLY, null, 2)}\n\`\`\``).at(-1)).toEqual({ type: "done" });
   });
 
+  it("leaves out a placeholder copied from the instructions", () => {
+    const events = readAll(JSON.stringify({ ...REPLY, nafdac_no: { value: "<as printed>", confidence: "high", source_text: "<line>" } }));
+    expect(events.at(-1)).toEqual({ type: "done" });
+    expect(JSON.stringify(events)).not.toContain("<as printed>");
+  });
+
   it("reports a photo that is not a label", () => {
     expect(readAll(JSON.stringify({ ...REPLY, status: "not_label" }))).toEqual([{ type: "error", code: "not_label" }]);
   });

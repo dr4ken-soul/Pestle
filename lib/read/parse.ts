@@ -18,7 +18,7 @@ const EMPTY_WORDS = new Set(["", "null", "none", "n/a", "na", "unknown", "not vi
 function readText(value: unknown, limit: number): string | null {
   if (typeof value !== "string") return null;
   const text = value.replace(/\s+/g, " ").trim();
-  return EMPTY_WORDS.has(text.toLowerCase()) || text.length > limit ? null : text;
+  return EMPTY_WORDS.has(text.toLowerCase()) || /^<[^>]*>$/.test(text) || text.length > limit ? null : text;
 }
 
 /**
@@ -162,6 +162,11 @@ export class LabelReader {
       // Each step consumes one complete value.
     }
     return events;
+  }
+
+  /** True once the whole object has arrived, or the reading has failed. Nothing after that can change it. */
+  get isFinished(): boolean {
+    return this.isClosed || this.error !== null;
   }
 
   /**
