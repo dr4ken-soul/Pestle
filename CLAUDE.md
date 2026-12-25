@@ -29,9 +29,10 @@ A mobile-first web app. A farmer or agro-dealer in Nigeria photographs a pestici
 
 ## Privacy and secrets
 
-- Photos are **never stored**: not on disk, not in a database, not in logs. The photo is sent once to Adaption for reading and discarded.
+- Photos are **never stored**: not on disk, not in a database, not in logs. The photo is sent to Adaption for reading and discarded. It is sent again only when Adaption refuses the first request (busy, or the reply format), never kept for later.
 - Shared slips (`/slip/[code]`) carry results only, never the photo.
 - `ADAPTION_API_KEY` lives in `.env.local` and Vercel environment settings only. It never reaches a client component. `.env*` is git-ignored. Grep the production build output for the key prefix before every deploy.
+- The model in use is `gemma-4-31b-it`, set as `ADAPTION_MODEL` in Vercel. Do not change it without repeating the model test in `APP_BLUEPRINT.md` section 6.
 
 ## Design rules (short form; full values in `FRONTEND_SPEC.md`)
 

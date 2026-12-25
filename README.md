@@ -16,7 +16,7 @@ Farmers and agro-dealers in Nigeria, on a phone, before they buy or stock a prod
 
 ## How it uses AI
 
-1. The photo is resized on the phone and sent once to a vision model on **Adaption**, the only AI provider Pestle uses.
+1. The photo is resized on the phone and sent to a vision model on **Adaption** (`gemma-4-31b-it`), the only AI provider Pestle uses. If Adaption is busy, Pestle waits and asks again.
 2. The model returns the product name, active ingredients, amounts, NAFDAC number and dates as one JSON object. Pestle checks each field as it streams in. A malformed reply becomes "unreadable", never a guess.
 3. The user confirms or corrects the ingredients. Nothing is judged before that.
 4. The verdict is **not** made by AI. Plain, tested rules compare the confirmed names with three published lists.
@@ -70,7 +70,7 @@ npm run model-test   # calls Adaption with both candidate models, and needs the 
 
 The landing page moves with the scroll, and its 3D phone can be turned by dragging it or with the two buttons under it. With reduced motion, data saver, a slow phone or no WebGL2, still images of the same phone take its place.
 
-`mockups/capture.mjs` and `mockups/render.mjs` make the phone images with Playwright and React 3D Mockups. The captures replay the reading step with the text printed on the sample label. The verdict in them comes from the app's own rules.
+`mockups/capture.mjs` and `mockups/render.mjs` make the phone images with Playwright and React 3D Mockups. The captures come from a real reading of the sample label by the live app, held half way for the first picture. The verdict in them comes from the app's own rules.
 
 ## What was built during the event
 

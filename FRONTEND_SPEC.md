@@ -484,7 +484,7 @@ WCAG 2.2 AA plus 7:1 for verdict text. Semantic landmarks and one `h1` per route
 | Slip codes | `lz-string` 1.5.0 | MIT |
 | Matching | `fastest-levenshtein` 1.0.16 + alias table | MIT |
 | 3D phone | `react-3d-mockups` 0.2.0 with `three` 0.186.x, `@react-three/fiber` 9.8.2, `@react-three/drei` 10.x, its `Galaxy` on its `MockupCanvas` inside our own turning group, lazy loaded in How it works; also used in `mockups/` for gallery images | MIT |
-| AI | Adaption REST `POST /api/v1/chat/completions`, Bearer key, server only | Adaption terms |
+| AI | Adaption REST `POST /api/v1/chat/completions`, Bearer key, server only, model `gemma-4-31b-it` (chosen by the model test, `APP_BLUEPRINT.md` section 6) | Adaption terms |
 | Tests | `vitest` 5.1.2 | MIT |
 | Hosting | Vercel Hobby, route handlers with `maxDuration = 60` | Vercel terms |
 
@@ -521,7 +521,7 @@ WCAG 2.2 AA plus 7:1 for verdict text. Semantic landmarks and one `h1` per route
 - **Checked live on 2026-12-24:** the three fonts in next 16.5.3; the five ReactDrops registry items at `https://reactdrops.dev/r/<name>.json` (`soap-bubble`, `refracted-text`, `topographic-flow`, `fan-gallery`, `chromatic-button`) and Systaliko at `https://systaliko-ui.vercel.app/r/animated-menu.json` all resolve as shadcn registry items. Soap Bubble declares `html-to-image@1.11.13`; animated-menu declares `motion`.
 - **ReactDrops Component License 1.0 (read 2026-12-24):** allows use and modification inside personal and commercial end products; forbids redistributing the components as a standalone library, kit, registry or template; requires the licence and third-party notices to stay in source copies. Pestle ships them inside the app only, with notices kept.
 - **Landing motion, research behind it (read 2026-12-24) [R]:** reveal once, move `transform` and `opacity`, keep it short, stagger lightly and respect reduced motion (aicssanimations.com/guides/scroll-animation-examples; ogblocks.dev/blog/scroll-animation-examples; thinkitmedia.com/scroll-animations-a-practical-guide-to-engaging-high-performance-motion-on-the-web/); never delay the call to action (landingpageflow.com/blog/best-way-to-use-animation-on-landing-pages); a 3D product driven by scroll position that also turns by drag (github.com/benkimo6i/3d-product-carousel; lightswind.com/blocks/scroll/animated-3dblock04).
-- **Risks:** reading accuracy on blurry photos; GPU cost of stacking Soap Bubble, Topographic Flow and Refracted Text on low-end phones (each has a still path); the 3D phone adds about 240 KB of compressed code on phones that qualify for it, which is why data saver and slow phones keep the stills; react-3d-mockups is version 0.2.0. The only step that needs the user is the Adaption key, which the model test in `BUILD_GUIDE.md` step 5 uses.
+- **Risks:** reading accuracy on blurry photos of real products (the model test had one real photo, the rest were drawn labels); the number of readings Adaption allows each minute; GPU cost of stacking Soap Bubble, Topographic Flow and Refracted Text on low-end phones (each has a still path); the 3D phone adds about 240 KB of compressed code on phones that qualify for it, which is why data saver and slow phones keep the stills; react-3d-mockups is version 0.2.0. The Adaption key is in place and the model test is done (2026-12-25), so nothing in the build waits for the user.
 - **Order:** see `APP_BLUEPRINT.md` section 12.
 
 ## 13. Spec completeness check (run 2026-12-24)

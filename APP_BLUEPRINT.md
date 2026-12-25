@@ -100,7 +100,7 @@ idle → resizing → uploading/reading (stream) → confirm → checking → sl
 | Step | Precondition | Effect | Feedback | Recovery |
 |---|---|---|---|---|
 | Choose photo | image file | resize to 2048 px, JPEG 0.85 | step `reading` | Cancel |
-| Read | resized blob ≤ 4 MB | `POST /api/read` (multipart), server calls Adaption with the image as `image_url` base64, streams NDJSON field events | docket lines fill | 30 s timeout → `service_error`, photo kept |
+| Read | resized blob ≤ 4 MB | `POST /api/read` (multipart), server calls Adaption with the image as `image_url` base64, streams NDJSON field events | docket lines fill | a busy reply is tried again after a short wait; 30 s timeout → `service_error`, photo kept |
 | Confirm | ≥ 1 ingredient, or user adds one | user edits names and amounts | `Check this` marks on low confidence | Retake photo |
 | Check | confirmed list | `POST /api/check` → verdict | stamp beat | list load failure → named error, no verdict |
 | Share | verdict | encode slip → `/slip/<code>` → Web Share or copy | `Link copied` | show link text |
@@ -255,7 +255,7 @@ Not installed: any icon package, other component libraries, analytics, a databas
 
 | Resource | Loading | Failure | Recovery | Cleanup |
 |---|---|---|---|---|
-| Adaption read | docket lines + shimmer | 30 s timeout, 5xx, malformed | Try again, photo kept | AbortController on Cancel and unmount |
+| Adaption read | docket lines + shimmer | busy (429, 5xx) after three tries, 30 s timeout, malformed | Try again, photo kept | AbortController on Cancel and unmount |
 | Lists | bundled JSON | build-time test failure | not a runtime state | |
 | Topographic Flow canvas | first frame drawn on mount | no canvas → paper grain only | | paused when hidden; disposed on unmount |
 | Refracted Text | one pass | no WebGL → plain headline | | disposed after pass |
@@ -268,7 +268,7 @@ Not installed: any icon package, other component libraries, analytics, a databas
 | # | Milestone | Prerequisite | Visible result |
 |---|---|---|---|
 | 1 | Lists to JSON with sources, rules, matching, tests | approved documents | `npm test` green on R1 to R4 and sample expectations |
-| 2 | `/api/read` with the model test on private PDFs | Adaption key | chosen model recorded with its accuracy notes |
+| 2 | `/api/read` with the model test | Adaption key | done: chosen model recorded with its accuracy notes in section 6 |
 | 3 | `/check` flow: Idle, Reading, Confirm, Slip, docket, stamp, rail | 1, 2 | a real paraquat photo returns BANNED with sources |
 | 4 | Share and `/slip/[code]`, Samples sheet, Photo sheet | 3 | shared link reopens the slip |
 | 5 | `/sources` | 1 | ledger tables |
@@ -292,7 +292,7 @@ Milestones 1 to 4 are the core product and are built first. All eight milestones
 ## 14. Handoff
 
 - **Open questions:** none.
-- **Needed from the user before building:** the four documents pushed to `github.com/dr4ken-soul/Pestle` (the repo exists) and the Adaption hackathon key.
+- **Needed from the user before building:** the four documents pushed to `github.com/dr4ken-soul/Pestle` and the Adaption hackathon key. Both are in place.
 - **Sourced facts:** all in `FRONTEND_SPEC.md` section 12.
 - **First build step:** milestone 1, reporting test output.
 

@@ -12,7 +12,7 @@
 
 1. Read `CLAUDE.md`, `FRONTEND_SPEC.md` and `APP_BLUEPRINT.md` completely.
 2. Confirm the repo `github.com/dr4ken-soul/Pestle` exists and holds these four documents (the user pushes them).
-3. Confirm `ADAPTION_API_KEY` is in `.env.local`. Make one call to `POST https://api.prod.adaptionlabs.ai/api/v1/chat/completions` with a short text prompt to prove the key works.
+3. Confirm `ADAPTION_API_KEY` is in `.env.local`, or in Vercel only, in which case prove it by reading a sample label on the live site. Make one call to `POST https://api.prod.adaptionlabs.ai/api/v1/chat/completions` with a short text prompt to prove the key works.
 4. Re-check versions at install: next 16.5.3, react 19.3.1, typescript 7.1.2, tailwindcss 4.3.5, motion 15.0.3, react-zoom-pan-pinch 4.4.0, lz-string 1.5.0, fastest-levenshtein 1.0.16, html-to-image 1.11.13, three 0.186.x, @react-three/fiber 9.8.2, @react-three/drei 10.x, react-3d-mockups 0.2.0, vitest 5.1.2. A newer patch is fine only if peer ranges still match; `three` must stay below 0.187 for react-3d-mockups.
 5. Fonts are confirmed in next 16.5.3's `next/font/google` data (`FRONTEND_SPEC.md` 4.2): import `Big_Shoulders_Stencil`, `Atkinson_Hyperlegible_Next` and `Atkinson_Hyperlegible_Mono` directly.
 
@@ -27,13 +27,13 @@
 7. **Sheets and sharing.** Samples sheet, Photo sheet with react-zoom-pan-pinch and + − Reset, Web Share with copy fallback, `/slip/[code]` with lz-string, print stylesheet.
 8. **Sources page.** Ledger tables, rules in plain words, limits, image credits.
 9. **Landing.** Install the five ReactDrops components from `https://reactdrops.dev/r/<name>.json` and Systaliko `animated-menu` from `https://systaliko-ui.vercel.app/r/animated-menu.json` with the shadcn CLI; read every file and keep the licence headers; configure to tokens only. Build Nav, Hero (Refracted Text once, Topographic Flow over grain, example docket beside the headline and never over it, Fan Gallery), Why (`20`, uncovered whole, never counted), How it works (sticky stage on computers and phones, lazy react-3d-mockups phone showing the docket states, still images fallback), Checks (SVG capability map plus list), Closing (Chromatic Button), Footer (big wordmark). Then add the scroll motion from `FRONTEND_SPEC.md` 7.3, one motion idea for each section from the hero to the footer, and make the phone turn with the scroll in both directions, by mouse, by finger and by its two buttons (`FRONTEND_SPEC.md` 6.1.4).
-10. **Mockups.** In `mockups/`, render the angled 3D phone with real Playwright captures of `/check` at 390 × 844 for the Devpost gallery and the How it works stills. React 3D Mockups only; retry until it works.
+10. **Mockups.** In `mockups/`, render the angled 3D phone with real Playwright captures of `/check` at 390 × 844, taken from a real reading on the live site, for the Devpost gallery and the How it works stills. React 3D Mockups only; retry until it works.
 11. **Deploy.** Vercel Hobby, environment variables set, production build grepped for the key prefix, public URL recorded.
 
 ## 3. Test and acceptance matrix
 
 - **Rules:** every sample and the Commons photo reach their expected verdict; the third verdict text is exactly `NOT ON THE LISTS`; unmatched names never change the verdict; every verdict row has a source.
-- **Reading:** a malformed model reply produces `unreadable`; a non-label photo produces `not_label`; a 30 s stall produces the service error with the photo kept; Cancel aborts.
+- **Reading:** a malformed model reply produces `unreadable`; a non-label photo produces `not_label`; a 30 s stall produces the service error with the photo kept; Cancel aborts; a busy reply is tried again after the wait Adaption asks for; a complete reading survives a stream that breaks at its end.
 - **Privacy:** no photo bytes in logs, storage or the slip code; the key absent from the client bundle.
 - **UI:** keyboard-only run of Check, Confirm, Slip, Share and Samples; 360 × 640 with no horizontal overflow; the stamp inside the edge at ≤ 380 px; reduced motion removes every transform listed in `FRONTEND_SPEC.md` 7.3; the shimmer stops when each field arrives; contrast measured on all verdict pairs; Opera Mini notice shows without JavaScript.
 - **Hero:** at 1024, 1100, 1180, 1280, 1366, 1440, 1536, 1920 and 2560 px wide, the example docket never covers the headline, at rest or while scrolling.
@@ -56,7 +56,7 @@
 
 ## 6. Blockers to disclose rather than paper over
 
-- Adaption key missing or a model unavailable.
+- Adaption key missing or a model unavailable. (Resolved on 2026-12-25: the key is in Vercel and the model is live.)
 - A list fact that cannot be sourced.
 - A registry component or font that will not install as specified: retry and fix; report only a specific blocker.
 - Any requirement that cannot be implemented: say so and ask the user. Never mock it.
