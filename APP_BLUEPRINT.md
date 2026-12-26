@@ -78,6 +78,7 @@ pestle/
 │                                     and render_icons.mjs, dev only
 ├── mockups/                          react-3d-mockups scene for gallery stills (not deployed)
 ├── tests/                            vitest: rules, matching, slip codes, parser, read route, dates, phone turn,
+│                                     two real products scanned on a phone,
 │                                     and the model test (runs only with MODEL_TEST=1 and a key)
 ├── .sonarcloud.properties            leaves the installed third-party components out of the code scan
 └── .env.example                      ADAPTION_API_KEY=, ADAPTION_MODEL=
