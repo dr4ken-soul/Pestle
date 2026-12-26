@@ -155,4 +155,32 @@ describe("verdict rules", () => {
     expect(verdictSentence(check(["Paraquat"]))).toBe("Paraquat has been banned in Nigeria since 1 January 2024.");
     expect(verdictSentence(check(["Glyphosate"]))).toBe("Glyphosate is on the PAN list of highly hazardous pesticides.");
   });
+
+  it("names every banned ingredient, grouped by ban date in the order the bans came", () => {
+    expect(verdictSentence(check(["Diquat dibromide", "Ametryn"]))).toBe("Diquat dibromide and ametryn have been banned in Nigeria since 1 January 2025.");
+    expect(verdictSentence(check(["Atrazine", "Paraquat"]))).toBe("Paraquat has been banned in Nigeria since 1 January 2024, and atrazine since 1 January 2025.");
+    expect(verdictSentence(check(["Atrazine", "Paraquat", "Chlorpyrifos"]))).toBe("Paraquat has been banned in Nigeria since 1 January 2024, chlorpyrifos since 1 November 2024, and atrazine since 1 January 2025.");
+  });
+
+  it("names only the banned ingredients when a banned product also holds a hazardous one", () => {
+    expect(verdictSentence(check(["Glyphosate", "Paraquat"]))).toBe("Paraquat has been banned in Nigeria since 1 January 2024.");
+  });
+
+  it("names every hazardous ingredient, each once, and leaves out those on no list", () => {
+    expect(verdictSentence(check(["Deltamethrin", "Pyrethrin", "Piperonyl butoxide"]))).toBe("Deltamethrin and pyrethrins are on the PAN list of highly hazardous pesticides.");
+    expect(verdictSentence(check(["Malathion", "Glyphosate", "Malathion"]))).toBe("Malathion and glyphosate are on the PAN list of highly hazardous pesticides.");
+    expect(verdictSentence(check(["Glyphosate", "Malathion", "Deltamethrin"]))).toBe("Glyphosate, malathion and deltamethrin are on the PAN list of highly hazardous pesticides.");
+  });
+
+  it("adds a clause for an ingredient that is hazardous only by its WHO class", () => {
+    const verdict = check(["Glyphosate"]);
+    const whoOnly = { ...verdict.ingredients[0], id: "w", name: "Example toxicant", matchedAs: null, pan: { listed: false, criteria: [], source: "https://example.org" }, who: { class: "Ib" as const, meaning: "Highly hazardous", source: "https://example.org" } };
+    expect(verdictSentence({ ...verdict, ingredients: [...verdict.ingredients, whoOnly] })).toBe("Glyphosate is on the PAN list of highly hazardous pesticides, and example toxicant is on the WHO list of class Ib pesticides.");
+  });
+
+  it("keeps an abbreviation in capitals inside the sentence", () => {
+    const verdict = check(["Glyphosate", "Malathion"]);
+    const renamed = { ...verdict, ingredients: verdict.ingredients.map((item, index) => (index === 1 ? { ...item, name: "MCPA", matchedAs: null } : item)) };
+    expect(verdictSentence(renamed)).toBe("Glyphosate and MCPA are on the PAN list of highly hazardous pesticides.");
+  });
 });
