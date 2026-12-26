@@ -72,11 +72,12 @@ export function Docket({
   return (
     <DocketShell date={slip.checkedAt} isSample={Boolean(slip.sample)} isPlain={isPlain} headerEnd={thumbnail} className={className}>
       {isTagHidden ? null : <EvidenceTag photoUrl={photoUrl} onOpen={onOpenPhoto} />}
-      {isStampHidden ? null : <Stamp overall={verdict.overall} isAnimated={isAnimated} isLowered={Boolean(thumbnail)} />}
+      {isStampHidden || isShared ? null : <Stamp overall={verdict.overall} isAnimated={isAnimated} isLowered={Boolean(thumbnail)} />}
       {isShared ? (
-        <p className={`${styles.small} max-w-[60%] px-6 pt-1`}>Shared result. Checked on {formatShort(slip.checkedAt)} against the list editions below.</p>
+        <p className={`${styles.small} px-6 pt-1 lg:max-w-[60%]`}>Shared result. Checked on {formatShort(slip.checkedAt)} against the list editions below.</p>
       ) : null}
-      <div className={`px-6 pb-12 ${isTwoLines ? "pt-[172px] @min-[520px]:pt-[196px]" : "pt-[132px] @min-[520px]:pt-[148px]"} ${isShared || thumbnail ? "-mt-10" : ""} ${thumbnail ? "max-lg:mt-[-20px]" : ""} ${photoUrl && !isTagHidden ? "lg:min-h-[340px]" : ""}`}>
+      <div className={`${isShared ? "relative lg:static lg:-mt-10" : ""} px-6 pb-12 ${isTwoLines ? "pt-[172px] @min-[520px]:pt-[196px]" : "pt-[132px] @min-[520px]:pt-[148px]"} ${thumbnail ? "-mt-10" : ""} ${thumbnail ? "max-lg:mt-[-20px]" : ""} ${photoUrl && !isTagHidden ? "lg:min-h-[340px]" : ""}`}>
+        {isShared && !isStampHidden ? <Stamp overall={verdict.overall} isAnimated={isAnimated} isInFlow /> : null}
         <div className="lg:max-w-[360px]">
           <Heading className={styles.label}>Verdict: {VERDICT_NAMES[verdict.overall]}</Heading>
           <p className={`${styles.bodyStrong} mt-1`}>{verdictSentence(verdict)}</p>

@@ -16,10 +16,11 @@ const GLYPHS = { banned: BannedGlyph, highly_hazardous: HazardGlyph, not_on_list
 /**
  * The verdict stamp: the signature of the slip. It crosses the docket's right edge, and sits inside it on narrow phones.
  * It follows the docket's own width, so it is also right on the small screen of the 3D phone.
- * @param props The outcome, whether the stamp should land with its beat, and whether it sits lower to clear the photo in the header.
+ * @param props The outcome, whether the stamp should land with its beat, whether it sits lower to clear the photo in the header,
+ * and whether, below the desktop width, it hangs from the block under the shared-result note instead of from the top of the slip.
  * @returns The stamp. Assistive technology reads the heading and sentence beside it instead.
  */
-export function Stamp({ overall, isAnimated = true, isLowered }: { overall: Overall; isAnimated?: boolean; isLowered?: boolean }) {
+export function Stamp({ overall, isAnimated = true, isLowered, isInFlow }: { overall: Overall; isAnimated?: boolean; isLowered?: boolean; isInFlow?: boolean }) {
   const isStill = useReducedMotion() || !isAnimated;
   const Glyph = GLYPHS[overall];
   return (
@@ -29,7 +30,7 @@ export function Stamp({ overall, isAnimated = true, isLowered }: { overall: Over
       initial={isStill ? false : { scale: 1.15, rotate: -8, opacity: 0 }}
       animate={{ scale: 1, rotate: -4, opacity: 1 }}
       transition={isStill ? { duration: 0 } : { duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-      className={`pointer-events-none absolute right-3 z-20 ${isLowered ? "top-[108px] lg:top-[88px]" : "top-[88px]"} @min-[341px]:right-[-12px] @min-[520px]:right-[-28px] ${TONES[overall]}`}
+      className={`pointer-events-none absolute right-3 z-20 ${isInFlow ? "top-9 lg:top-[88px]" : isLowered ? "top-[108px] lg:top-[88px]" : "top-[88px]"} @min-[341px]:right-[-12px] @min-[520px]:right-[-28px] ${TONES[overall]}`}
     >
       <motion.div
         initial={isStill ? false : { opacity: 0.6 }}
