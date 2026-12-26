@@ -62,7 +62,7 @@ npm run dev
 Without them the app runs, but reading a label ends in "Can't reach the checker right now."
 
 ```bash
-npm test             # rules, matching, slip links, dates, reply parsing, the read route and the phone's turn
+npm test             # rules, matching, slip links, dates, reply parsing, the read route, the phone's turn and two real phone scans
 npm run typecheck
 npm run build
 npm run model-test   # calls Adaption with both candidate models, and needs the key
