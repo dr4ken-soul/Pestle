@@ -84,9 +84,9 @@ Next.js, React, TypeScript, Tailwind CSS, Motion, three.js, React Three Fiber, r
 
 - **Photo:** [Bottle of Paraquat as pesticide, at Changhua](https://commons.wikimedia.org/wiki/File:Bottle_of_Paraquat_as_pesticide,_at_Changhua_20110829.jpg) by Lordcolus, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), shown at a smaller size.
 - **Sample labels:** drawn for this demo. They are not real products.
-- **ReactDrops:** Soap Bubble, Refracted Text, Topographic Flow, Fan Gallery and Chromatic Button, used under the ReactDrops Component License. The full text is in [`components/reactdrops/LICENSE.txt`](components/reactdrops/LICENSE.txt). These components are part of this app and are not offered for reuse on their own. Get them from [reactdrops.dev](https://reactdrops.dev).
+- **ReactDrops:** Soap Bubble, Refracted Text, Topographic Flow, Fan Gallery and Chromatic Button, used under the ReactDrops Component License. The full text is in [`components/reactdrops/LICENSE.txt`](components/reactdrops/LICENSE.txt) and at the top of every component file. These components are part of this app and are not offered for reuse on their own. Get them from [reactdrops.dev](https://reactdrops.dev).
 - **Systaliko UI:** animated menu, MIT.
 - **React 3D Mockups:** MIT.
-- **Fonts:** Big Shoulders Stencil, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, SIL Open Font License.
+- **Fonts:** Big Shoulders Stencil, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, SIL Open Font License. Refracted Text bundles Librestile Extended Bold by ocelothe2k1, SIL Open Font License, with its notice in `components/reactdrops/refracted-text.css`.
 - **WHO classification:** [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/). Pestle is not endorsed by WHO.
 - **PAN list:** copyright PAN International. Pestle repeats facts from it and links to the original.

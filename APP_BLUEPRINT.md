@@ -9,7 +9,7 @@
 ## 1. Status and source of truth
 
 - **Project:** Pestle. **Date:** 2026-12-24. **Status:** Approved.
-- **Repository:** `github.com/dr4ken-soul/Pestle`, `main`; created by the user, who pushes these four documents himself. **[U]**
+- **Repository:** `github.com/dr4ken-soul/Pestle`, `main`; created by the user, who pushes these four documents themselves. **[U]**
 - **Approved gates:** 0 to 9. Nothing deferred.
 
 ### System boundary
@@ -64,6 +64,9 @@ pestle/
 │   ├── slip/code.ts                  lz-string encode and decode, versioned
 │   ├── image/resize.ts               client resize via createImageBitmap + canvas
 │   ├── phoneTurn.ts                  how far the 3D phone turns by scroll and by hand, pure
+│   ├── lists.ts, types.ts, verdictCopy.ts, editions.ts, samples.ts, example.ts, date.ts, styles.ts, utils.ts
+│   │                                 list loading, shared types, verdict words, list editions, samples,
+│   │                                 the landing example slip, Lagos dates, class recipes, class joining
 │   └── hooks/                        useCanTurnPhone, useScrollMotion, useMediaQuery, useOnline
 ├── data/
 │   ├── nafdac-bans.json              hand-entered, each row with source URL and date
@@ -74,7 +77,8 @@ pestle/
 ├── scripts/                          parse_pan.py (pdfplumber 0.11.11), parse_who.py, render_samples.mjs
 │                                     and render_icons.mjs, dev only
 ├── mockups/                          react-3d-mockups scene for gallery stills (not deployed)
-├── tests/                            vitest: rules, matching, slip codes, parser, read route, dates, phone turn
+├── tests/                            vitest: rules, matching, slip codes, parser, read route, dates, phone turn,
+│                                     and the model test (runs only with MODEL_TEST=1 and a key)
 ├── .sonarcloud.properties            leaves the installed third-party components out of the code scan
 └── .env.example                      ADAPTION_API_KEY=, ADAPTION_MODEL=
 ```
@@ -198,7 +202,7 @@ Each JSON row carries `source_url`, `edition`, `retrieved_on`. `pan-hhp-2024.jso
 
 - **User data:** the label photo only, sent once to Adaption for reading (again only when Adaption refuses the first request as busy or for its format), never written to disk, a database or logs. **[D]**
 - **Persistence:** confirm edits in `sessionStorage` on the device; nothing on the server.
-- **Secrets:** `.env.local` only; `.env*` git-ignored; build output grepped for the key prefix before deploy.
+- **Secrets:** `.env.local` and Vercel environment settings only; `.env*` git-ignored; build output grepped for the key prefix before deploy.
 - **Model choice:** test `gemma-4-31b-it` and `qwen3.5-397b` on the private official label PDFs and keep the more accurate one in `ADAPTION_MODEL`. **[U]** Prices **[R]** Adaption models page, read 2026-12-24: 0.09 / 0.34 and 0.55 / 3.50 credits per million input / output tokens.
 - **Model test result (2026-12-25, on the live site):** `gemma-4-31b-it` is the model in use. Test set: the four sample labels clean, dim and tilted, and small and blurred; the real Commons paraquat photo; five harder drawn labels (two ingredients, small print, French, no dates, a printed instruction aimed at the reader); one picture that is not a label and one that cannot be read. No official label PDFs were available, so more real labels are still worth testing.
   - `gemma-4-31b-it`: every ingredient, amount, NAFDAC number and date it returned was right, in about 2 s. One reading out of about fifty came back `unreadable` and was right on the next try. It sometimes leaves the word `DEMO` off the product name, which no verdict uses.

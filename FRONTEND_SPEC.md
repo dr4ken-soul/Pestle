@@ -171,7 +171,7 @@ Fonts load with `next/font/google` (`Big_Shoulders_Stencil` with `wght` and `ops
 | Hero headline | `font-stamp font-extrabold uppercase leading-[0.86] tracking-[-0.01em] text-[56px] sm:text-[88px] lg:text-[144px]` |
 | Giant figure | `font-stamp font-black leading-[0.8] text-[160px] sm:text-[240px] lg:text-[320px]` |
 | Section heading (H2) | `font-stamp font-bold uppercase leading-[0.95] text-[40px] lg:text-[64px]` |
-| Verdict stamp word | `font-stamp font-black uppercase leading-[0.9] tracking-[0.02em] text-[40px] sm:text-[52px]` |
+| Verdict stamp word | `font-stamp font-black uppercase leading-[0.9] tracking-[0.02em] text-[36px] @min-[341px]:text-[40px] @min-[520px]:text-[52px]` (container queries on the docket's own width, see 6.2.3) |
 | Screen title (H1 in app) | `font-stamp font-bold uppercase leading-[0.95] text-[32px] sm:text-[40px]` |
 | Body | `font-body text-[17px] leading-[1.55] text-ink-soft` |
 | Body strong | `font-body font-semibold text-[17px] leading-[1.5] text-ink` |
@@ -204,7 +204,7 @@ A single fixed SVG noise layer: `pointer-events-none fixed inset-0 z-0 opacity-[
 
 ### 4.5 Icons **[D]**
 
-Hand-authored inline SVG only. Stroke 1.75 px, `stroke-linecap="square"`, `stroke-linejoin="miter"`, `currentColor`, 24 × 24 view box drawn at 20 or 24 px. Set: `camera`, `back`, `close`, `share`, `plus`, `minus`, `alert`, `check`, `turn-left`, `turn-right`, plus three verdict glyphs (`banned`: a circle with a diagonal bar; `hazard`: a triangle with a bar; `clear`: a square with a tick). Icon-only controls carry `aria-label`; decorative icons carry `aria-hidden="true"`. No icon package, no emoji, no typed symbols.
+Hand-authored inline SVG only. Stroke 1.75 px, `stroke-linecap="square"`, `stroke-linejoin="miter"`, `currentColor`, 24 × 24 view box drawn at 20 or 24 px. Set: `camera`, `back`, `close`, `share`, `plus`, `minus`, `alert`, `check`, `menu`, `turn-left`, `turn-right`, plus three verdict glyphs (`banned`: a circle with a diagonal bar; `hazard`: a triangle with a bar; `clear`: a square with a tick). Icon-only controls carry `aria-label`; decorative icons carry `aria-hidden="true"`. No icon package, no emoji, no typed symbols.
 
 ### 4.6 Brand **[U]**
 
@@ -342,11 +342,11 @@ Pestle
 
 #### 6.2.3 The docket (shared component)
 
-- **Container:** `relative z-10 mx-auto w-full max-w-[560px] bg-paper text-ink lg:ml-[8%] lg:shadow-[0_18px_40px_-20px_rgb(26_23_18/0.35)]` with a perforated top and bottom edge via `mask-image` (repeating radial circles, 6 px radius every 14 px). The mask sits on a layer behind the content, so the stamp and the tag can cross the edge, and the shadow is drawn as a `drop-shadow` that follows the perforation. Off-axis placement on ≥ 1024 px (`lg:ml-[8%]`). **[U]**
-- **Header row:** `flex items-baseline justify-between px-6 pt-8`: `INSPECTION SLIP` (Label recipe) and the check date in Data recipe, e.g. `24 Dec 2026`.
-- **Evidence tag (photo pane):** desktop: the user's photo as a clipped tag `absolute -right-16 top-10 w-[180px] rotate-[3deg] border-2 border-ink bg-paper p-1` with a `2 px` pin mark. As built it hangs at `top-[236px]`, because at `top-10` it would cover the verdict stamp. Tapping it or a row opens it larger in a side panel `lg:fixed lg:right-8 lg:top-24 lg:w-[380px]`. Phones: a thumbnail `size-16` in the header, with the stamp lowered to `top-[108px]` to clear it; the full photo opens in the Photo sheet. On `/slip/[code]` the tag reads `Photo not included`.
+- **Container:** `relative z-10 mx-auto w-full max-w-[560px] bg-paper text-ink lg:ml-[8%]`, its shadow `lg:drop-shadow-[0_18px_20px_rgb(26_23_18/0.22)]`, with a perforated top and bottom edge via `mask-image` (repeating radial circles, 6 px radius every 14 px). The mask sits on a layer behind the content, so the stamp and the tag can cross the edge, and the shadow is drawn as a `drop-shadow` that follows the perforation. Off-axis placement on ≥ 1024 px (`lg:ml-[8%]`). **[U]**
+- **Header row:** `flex items-start justify-between gap-4 px-6 pt-8` (top-aligned so the phone thumbnail can sit in it): `INSPECTION SLIP` (Label recipe) and the check date in Data recipe, e.g. `24 Dec 2026`.
+- **Evidence tag (photo pane):** desktop: the user's photo as a clipped tag `absolute -right-16 top-10 w-[180px] rotate-[3deg] border-2 border-ink bg-paper p-1` with a `2 px` pin mark. As built it hangs at `top-[236px]`, because at `top-10` it would cover the verdict stamp. Tapping it or a row opens it larger in a side panel `fixed right-8 top-24 w-[min(380px,calc(92vw-640px))]`, narrowed on smaller computers so it never covers the slip. Phones: a thumbnail `size-16` in the header, with the stamp lowered to `top-[108px]` to clear it; the full photo opens in the Photo sheet. On `/slip/[code]` the tag reads `Photo not included`.
 - **Verdict zone (airy):** `px-6 pt-10 pb-12` holding the stamp and the subline.
-  - **Stamp:** `absolute right-[-28px] top-[88px] z-20 rotate-[-4deg] border-[5px] px-4 py-2 font-stamp font-black uppercase text-[40px] sm:text-[52px] leading-[0.9]` coloured by verdict (`border-banned text-banned`, `border-hazard text-hazard`, `border-clear text-clear`), with a subtle ink texture mask at 12%. The stamp crosses the docket's right edge by 28 px. Words: `BANNED`, `HIGHLY HAZARDOUS`, `NOT ON THE LISTS`. On ≤ 380 px the stamp sits inside the edge (`right-3`) and shrinks to `text-[36px]` so it stays readable. From 381 px up to the docket's full width it crosses by 12 px, because the page margin there is 20 px and 28 px would be cut off by the screen. The sizes follow the docket's own width through container queries.
+  - **Stamp:** `absolute top-[88px] z-20 rotate-[-4deg] border-[5px] px-4 py-2 font-stamp font-black uppercase leading-[0.9]`, placed `right-3 @min-[341px]:right-[-12px] @min-[520px]:right-[-28px]` and sized `text-[36px] @min-[341px]:text-[40px] @min-[520px]:text-[52px]` coloured by verdict (`border-banned text-banned`, `border-hazard text-hazard`, `border-clear text-clear`), with a subtle ink texture mask at 12%. The stamp crosses the docket's right edge by 28 px. Words: `BANNED`, `HIGHLY HAZARDOUS`, `NOT ON THE LISTS`. On ≤ 380 px the stamp sits inside the edge (`right-3`) and shrinks to `text-[36px]` so it stays readable. From 381 px up to the docket's full width it crosses by 12 px, because the page margin there is 20 px and 28 px would be cut off by the screen. The sizes follow the docket's own width through container queries.
   - **Glyph + word duplicate for assistive tech:** the stamp is the visual; an `<h2>` reads `Verdict: Banned` etc. (visually hidden is not used; the subline names the verdict in words too).
   - **Subline (Body strong):** by verdict:
     - Banned: `<Ingredient> has been banned in Nigeria since <date>.`
@@ -380,7 +380,7 @@ The full photo in `react-zoom-pan-pinch` with `+`, `−` and `Reset` buttons (`a
 
 ### 6.3 `/slip/[code]` and `/sources`
 
-- **Shared slip [D]:** app shell, same docket, evidence tag `Photo not included`, an extra line under the header: `Shared result. Checked on <date> against the list editions below.` Actions: `Check a label` (primary). Print: `@media print` sets `bg-white` page, removes grain, bar and actions, keeps the docket at full width.
+- **Shared slip [D]:** app shell, same docket, evidence tag `Photo not included`, an extra line under the header: `Shared result. Checked on <date> against the list editions below.` Below `lg` the line runs the full width and the stamp hangs 36 px below it, so it never covers it; from `lg` the line keeps to 60 % of the slip and the stamp keeps its usual place. Actions: `Check a label` (primary). Print: `@media print` sets `bg-white` page, removes grain, bar and actions, keeps the docket at full width.
 - **`/sources` [D]:** landing nav at its solid state; H1 `Sources`; three ledger-styled tables, one per list: `Edition`, `Published by`, `Date`, `Licence`, `What it flags`, `Link`. Then `How Pestle decides` (rules R1 to R4 in plain words), `Limits` (the footer limits line expanded), and `Image credits`.
 
 ### 6.4 Sample labels **[D]**
@@ -463,7 +463,7 @@ Still at all times: the figure in the Why band once uncovered (it never counts),
 | 360–479 px | single column; stamp inside the docket edge; fan as a scroll row; How it works pinned 3D phone above its steps, or stacked stills (6.1.4) | glass bar + animated menu | verdict word, ingredient names, Share |
 | 480–1023 px | single column, wider gutters | same | same |
 | ≥ 1024 px | landing grids; docket off-axis `lg:ml-[8%]`; photo side panel; pinned How it works with 3D phone beside its steps | glass bar with links | docket and photo together |
-| Short (`max-height: 640px`) | hero `min-h-auto`, Reading photo `max-h-[30dvh]` | same | Primary action |
+| Short (`max-height: 640px`) | hero `min-h-0`, Reading photo `max-h-[30dvh]` | same | Primary action |
 | 200% zoom / large text | everything reflows to one column; stamp moves inside the edge | same | no clipping |
 
 No horizontal page overflow at 360 px. Horizontal scroll only for the sample fan row on phones, with visible card edges.
@@ -495,7 +495,7 @@ WCAG 2.2 AA plus 7:1 for verdict text. Semantic landmarks and one `h1` per route
 - [ ] The third verdict never reads "Permitted" or "Safe".
 - [ ] The user can correct every extracted ingredient before any verdict appears.
 - [ ] No verdict renders without a source link per ingredient.
-- [ ] No photo leaves the device except in the single read request; nothing is written to any store; shared slips contain results only.
+- [ ] No photo leaves the device except in the read request (sent again only when Adaption refuses the first as busy or for its format); nothing is written to any store; shared slips contain results only.
 - [ ] The figure `20` renders final with no count-up.
 - [ ] The tilted stamp crosses the docket edge at ≥ 381 px and sits inside it at ≤ 380 px without clipping.
 - [ ] The landing page loads no 3D code until How it works is near, and none when WebGL2 is missing, reduced motion or data saver is on, or the phone is slow.
@@ -519,7 +519,7 @@ WCAG 2.2 AA plus 7:1 for verdict text. Semantic landmarks and one `h1` per route
     - **Azoxystrobin (`sample-clear`):** absent from NAFDAC bans and the PAN HHP list; WHO 2019 Table 5, page 49.
     - **Paraquat Watch:** record of the Paraquat Watch Nigeria 2026 Report at ageconsearch.umn.edu/record/404814; the figures (20 products, 19 outlets, May to June 2026) come from the report coverage at igrownews.com/paraquat-watch-nigeria-latest-news/. Link both in the footnote.
 - **Checked live on 2026-12-24:** the three fonts in next 16.5.3; the five ReactDrops registry items at `https://reactdrops.dev/r/<name>.json` (`soap-bubble`, `refracted-text`, `topographic-flow`, `fan-gallery`, `chromatic-button`) and Systaliko at `https://systaliko-ui.vercel.app/r/animated-menu.json` all resolve as shadcn registry items. Soap Bubble declares `html-to-image@1.11.13`; animated-menu declares `motion`.
-- **ReactDrops Component License 1.0 (read 2026-12-24):** allows use and modification inside personal and commercial end products; forbids redistributing the components as a standalone library, kit, registry or template; requires the licence and third-party notices to stay in source copies. Pestle ships them inside the app only, with notices kept.
+- **ReactDrops Component License 1.0 (read 2026-12-24):** allows use and modification inside personal and commercial end products; forbids redistributing the components as a standalone library, kit, registry or template; requires the licence and third-party notices to stay in source copies. Pestle ships them inside the app only, with notices kept. The shadcn CLI drops the comment block at the top of each file, which holds the licence and, in `refracted-text.css`, the Librestile font's SIL Open Font License, so the notices are put back from the registry files after every install.
 - **Landing motion, research behind it (read 2026-12-24) [R]:** reveal once, move `transform` and `opacity`, keep it short, stagger lightly and respect reduced motion (aicssanimations.com/guides/scroll-animation-examples; ogblocks.dev/blog/scroll-animation-examples; thinkitmedia.com/scroll-animations-a-practical-guide-to-engaging-high-performance-motion-on-the-web/); never delay the call to action (landingpageflow.com/blog/best-way-to-use-animation-on-landing-pages); a 3D product driven by scroll position that also turns by drag (github.com/benkimo6i/3d-product-carousel; lightswind.com/blocks/scroll/animated-3dblock04).
 - **Risks:** reading accuracy on blurry photos of real products (the model test had one real photo, the rest were drawn labels); the number of readings Adaption allows each minute; GPU cost of stacking Soap Bubble, Topographic Flow and Refracted Text on low-end phones (each has a still path); the 3D phone adds about 240 KB of compressed code on phones that qualify for it, which is why data saver and slow phones keep the stills; react-3d-mockups is version 0.2.0. The Adaption key is in place and the model test is done (2026-12-25), so nothing in the build waits for the user.
 - **Order:** see `APP_BLUEPRINT.md` section 12.
