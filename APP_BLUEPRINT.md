@@ -250,7 +250,7 @@ All composition, tokens, classes, copy and motion contracts live in `FRONTEND_SP
 | vitest | dev | tests | 5.1.2, MIT | project |
 | pdfplumber | dev (Python) | parse PAN PDF | 0.11.11, MIT | `scripts/` |
 | Playwright CLI | dev tool | real captures for mockups | current, Apache-2.0 | dev only |
-| Prelint | service | PR review for its prize | $250 credits, FORGEDEC26 | repo read access |
+| Prelint | service | PR review for its prize | $250 credits, FORGEDEC26 | GitHub App on this repository only: read and write to code, checks, commit statuses, issues and pull requests |
 | Vixentio | service | multi-agent build for its prize | free during the event | user's account |
 | Vercel Hobby | hosting | deploy | free tier | user's account |
 

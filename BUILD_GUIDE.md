@@ -44,8 +44,8 @@
 ## 4. Sponsor prizes
 
 - **Adaption (two $100 prizes):** Adaption is the only AI provider; describe the model test and the reading pipeline in the submission.
-- **Prelint ($100):** install Prelint on the repo with code FORGEDEC26, open pull requests while building, screenshot the best catch and post it on X or LinkedIn tagging Prelint before 27 December, 12:00 PM ET.
-- **Vixentio ($100):** run the build with several coding agents in Vixentio and document how they split the work.
+- **Prelint ($100):** install Prelint on the repo with code FORGEDEC26, open pull requests while building, screenshot the best catch and post it on X or LinkedIn tagging Prelint before 27 December, 12:00 PM ET. Status on 2026-12-26: installed on this repository only, code redeemed; pull requests #1 (tests from two real phone scans) and #2 (the verdict sentence names every deciding ingredient) were reviewed and approved with no findings, then merged. Its decision review was skipped because no decisions are recorded in Prelint. The post is the user's.
+- **Vixentio ($100):** run the build with several coding agents in Vixentio and document how they split the work. Status on 2026-12-26: not done. The build was made without Vixentio, so this prize is not claimed.
 
 ## 5. Submission checklist
 
